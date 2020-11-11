@@ -37,5 +37,5 @@ paper to be published
 - [[easyric.calculation]]
 - [[easyric.external]]
 - [[easyric.io]]
-- [[easyric.obejcts]]
+- [[easyric.objects]]
 - [[easyric.ui]]
