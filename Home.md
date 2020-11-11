@@ -1,14 +1,19 @@
 [[static/easyric_logo.png]]
 
 # EasyRIC: Easy Reconstruction Image Converter
-Easy Reconstruction Image Converter(EasyRIC), A tool to convert region of interest (ROI) among Structure from Motion (SfM) technology generated point cloud, orthomosaic (DOM), DSM, and raw images, Pix4D and Photoscan projects are supported
+Easy Reconstruction Image Converter(EasyRIC), A tool to convert region of interest (ROI) among Structure from Motion (SfM) technology generated point cloud, orthomosaic (DOM), DSM, and raw images, currently, Pix4D project are supported. (Agisoft  adaptation is on the way)
 
-## Core features
-to be continued
+**Core features**
 
-
-## Resources
 To be continued
+
+**Reference**
+
+Please cite this paper if this project helps you
+
+```bib
+paper to be published
+```
 
 
 # Getting Started
@@ -29,4 +34,8 @@ To be continued
 
 # Python API
 
-* [[easyric.io]]
+- [[easyric.calculation]]
+- [[easyric.external]]
+- [[easyric.io]]
+- [[easyric.obejcts]]
+- [[easyric.ui]]

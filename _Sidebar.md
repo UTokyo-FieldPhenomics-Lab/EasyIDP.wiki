@@ -6,8 +6,8 @@
 
 # Python API
 
-* easyric.calculation
-* easyric.external
-* easyric.io
-* easyric.obejcts
-* easyric.ui
+* [[easyric.calculation]]
+* [[easyric.external]]
+* [[easyric.io]]
+* [[easyric.obejcts]]
+* [[easyric.ui]]
