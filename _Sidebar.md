@@ -4,7 +4,7 @@
 * [[Advanced]]
 * [[Reference]]
 
-# Python API
+# Python APIs
 
 * [[easyric.calculation]]
 * [[easyric.external]]
