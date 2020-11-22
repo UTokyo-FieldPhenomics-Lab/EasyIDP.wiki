@@ -1,38 +1,72 @@
-[[static/easyric_logo.png]]
+[[static/easyidp_logo.png]]
 
-# EasyRIC: Easy Reconstruction Image Converter
-Easy Reconstruction Image Converter(EasyRIC), A tool to convert region of interest (ROI) among Structure from Motion (SfM) technology generated point cloud, orthomosaic (DOM), DSM, and raw images, currently, Pix4D project are supported. (Agisoft  adaptation is on the way)
+# EasyIDP|数据中转助手
+EasyIDP (Easy Intermediate Data Processor), A tool to build a bridge from structure from motion (SfM)  outputs (PCD, point cloud data; orthomosaic (DOM); DSM, digital surface model) to plant phenotyping inputs. Currently, Pix4D project are supported. (Agisoft adaptation is on the way)
 
-**Core features**
+> EasyIDP(数据中转助手)是一个对接植物表型处理与`运动恢复结构`(SfM)三维重建软件输出文件的工具，包括点云、`正射影像`(DOM)、`数字高程模型`(DSM)等。目前暂时支持Pix4D，Agisoft和其他开源重建软件的适配尚在计划中。
 
-To be continued
+**Core features | 特性**
 
-**Reference**
+* Support several file formats (GIS \*.shp, annotation \*.json, 3D polygon \*.dxf) as region of interest (ROI)
+
+  > 支持shp、json和3D dxf 文件作为`兴趣区域`(ROI)的标记的输入文件
+
+* Transform ROI on DOM, DSM, and PCD to correspond position on raw images.
+
+  > 能把DOM、DSM和点云上的兴趣区域，找到在原始图片上对应的位置
+
+* Clip or segment DOM, DSM, and PCD to given size grids or given ROI sectors.
+
+  > 能把DOM、DSM和点云按照给定大小的栅格或兴趣区域裁剪为小块
+
+**Reference | 引用**
 
 Please cite this paper if this project helps you
 
+> 如果您的研究受益于该项目，请引用我们的论文(尚在准备中)
+
 ```bib
-paper to be published
+@article{wang_easyidp_2021,
+ author = {Haozhou Wang and Wei Guo},
+ title = {EasyIDP: A python package for intermediate data processing of 3D based plant phenotyping},
+ journal = {Plant Methods},
+ volume = {},
+ number = {},
+ year = {In perpare},
+ pages = {},
+ doi = {},
+ };
 ```
 
 
-# Getting Started
+# Getting Started|开始
 
-* [[Installing from PyPi]]
-* [[Using source codes]]
+* [[Environment Setup]] 
 
-# Contribute
+  > 环境搭建
+
+* [[Installing from PyPi]] 
+
+  > 从PyPi安装
+
+* [[Using source codes]] 
+
+  > 直接使用源码
+
+# Contribute|贡献代码 
 
 * [[Contribute]]
 
 
-# Tutorial 
+# Tutorial|教程
 
 * [[Basic]]
 * [[Advanced]]
 * [[Reference]]
 
-# Python API
+# Python APIs|接口
+
+Previous version (较老的版本):
 
 - [[easyric.calculation]]
 - [[easyric.external]]
