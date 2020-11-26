@@ -1,4 +1,4 @@
-[[static/easyidp_logo.png]]
+[[static/easyidp_head.svg]]
 
 # EasyIDP | 数据中转助手
 EasyIDP (Easy Intermediate Data Processor), A tool to build a bridge from structure from motion (SfM)  outputs (PCD, point cloud data; orthomosaic (DOM); DSM, digital surface model) to plant phenotyping inputs. Currently, Pix4D project are supported. (Agisoft adaptation is on the way)
@@ -18,6 +18,37 @@ EasyIDP (Easy Intermediate Data Processor), A tool to build a bridge from struct
 * Clip or segment DOM, DSM, and PCD to given size grids or given ROI sectors.
 
   > 能把DOM、DSM和点云按照给定大小的栅格或兴趣区域裁剪为小块
+
+**Contribute | 贡献代码 **
+
+EasyIDP is open-source and welcome community supports. You can contribute to this project in several ways as follows:
+
+>   EasyIDP是一个开源项目，并且欢迎社区支持，你可以通过以下方式来对该项目贡献代码：
+
+- Implement new features (实现新功能)
+- Help test new features (帮助测试新特性)
+- Report bugs/problems (汇报bug和问题)
+- Write wiki documentation (编写帮助文档)
+
+Currently, you can contribute codes via GitHub：
+
+>   目前，你可以通过Github平台来贡献代码：
+
+1. Clone (Fork) or download from project GitHub pages.
+
+    >   从项目Github界面下载或克隆项目
+
+2. Create new features in your fork, write comment and unit tests.
+
+    >   在你克隆的分支项目中修改代码，并书写代码注释和单元测试
+
+3. Pull request to the master branch.
+
+    >   提交合并请求
+
+4.  And waiting for review process.
+
+    >   等待项目组检查该修改
 
 **Reference | 引用**
 
@@ -46,10 +77,6 @@ Please cite this paper if this project helps you
 * [[Installing from PyPi]] (从PyPi安装)
 
 * [[Using source codes]] (直接使用源码)
-
-# Contribute | 贡献代码 
-
-* [[Contribute]]
 
 
 # Tutorial | 教程
