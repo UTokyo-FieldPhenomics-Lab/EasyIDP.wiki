@@ -19,7 +19,7 @@ EasyIDP (Easy Intermediate Data Processor), A tool to build a bridge from struct
 
   > 能把DOM、DSM和点云按照给定大小的栅格或兴趣区域裁剪为小块
 
-**Contribute | 贡献代码 **
+**Contribute | 贡献代码**
 
 EasyIDP is open-source and welcome community supports. You can contribute to this project in several ways as follows:
 
