@@ -1,5 +1,11 @@
 [[static/easyidp_head.svg]]
 
+<p align="center">
+  <img alt="GitHub code size in bytes" src="https://img.shields.io/github/languages/code-size/HowcanoeWang/EasyIDP?style=plastic">
+  <img alt="GitHub" src="https://img.shields.io/github/license/HowcanoeWang/EasyIDP?style=plastic">
+  <img alt="GitHub top language" src="https://img.shields.io/github/languages/top/HowcanoeWang/EasyIDP?style=plastic">
+</p>
+
 # EasyIDP | 数据中转助手
 EasyIDP (Easy Intermediate Data Processor), A tool to build a bridge from structure from motion (SfM)  outputs (PCD, point cloud data; orthomosaic (DOM); DSM, digital surface model) to plant phenotyping inputs. Currently, Pix4D project are supported. (Agisoft adaptation is on the way)
 
@@ -69,6 +75,7 @@ Please cite this paper if this project helps you
  };
 ```
 
+The source code of $\LaTeX$ paper (论文的$\LaTeX$源代码): https://github.com/HowcanoeWang/EasyIDP.paper 
 
 # Getting Started | 开始
 
