@@ -2,9 +2,10 @@
 
 * [[Basic]]
 * [[Advanced]]
-* [[Reference]]
 
 # Python API
+
+Old version:
 
 * [[easyric.calculation]]
 * [[easyric.external]]

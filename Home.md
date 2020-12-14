@@ -93,6 +93,10 @@ The source code of $\LaTeX$ paper (论文的$\LaTeX$源代码): https://github.c
 
 # Python API | 接口
 
+The latest version of `easyidp` is under rebuild, and most of the APIs of `easyric` will be deprecated in this version (but won't be removed).
+
+>   最新版`easyidp`正在进行底层重构，目前大部分的`easyric`接口都会被弃用(但不会被从移除)
+
 Previous version (较老的版本):
 
 - [[easyric.calculation]]
