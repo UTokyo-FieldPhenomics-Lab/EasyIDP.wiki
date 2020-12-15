@@ -1,4 +1,4 @@
-# Introduction
+# Introduction | 简介
 
 Using this package requires basic Python programming knowledge, including basic python gramma and package installation via pip and Conda.
 
@@ -14,11 +14,11 @@ The following environment setup are available for either of them, but Conda virt
 
 * Pure Python Environment (纯Python环境)
 
-  * [1] :-1: Without package management (不进行包管理) 
+  * [1] :-1: [Without package management](#Option 1: Without package management (不用包管理)) (不进行包管理) 
 
-  * [2] :ok_hand: ​Use `virtualenv` to manage packages (使用虚拟环境进行包管理) 
+  * [2] :ok_hand: [Use `virtualenv` to manage packages](#Option 2: Use virtualenv to manage packages (使用虚拟环境)) (使用虚拟环境进行包管理) 
 
-* [3] :+1: Conda Environment (基于Conda的环境)
+* [3] :+1: [Conda Environment](#Option 3: Conda) (基于Conda的环境)
 
 ---
 
@@ -26,9 +26,9 @@ Please download the `requirements.txt` document with the package source code, or
 
 > 请先下载伴随源码的`requirements.txt`文件，或[单独下载](https://github.com/HowcanoeWang/EasyIDP/blob/master/requirements.txt)
 
-# Pure Python 
+# Python
 
-## Option 1: Without package management
+## Option 1: Without package management (不用包管理)
 
 Here assuming the user has python3 and pip installed in the computer, and in the command line, the following operation works:
 
@@ -58,7 +58,7 @@ For users in China mainland where has slow internet connection to PyPi, can use 
 c:\path\to\source\code> pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 ```
 
-## Option 2: Use virtualenv to manage packages
+## Option 2: Use virtualenv to manage packages (使用虚拟环境)
 
 Install packages directly into python may cause package version confliction with other projects, here recommend using `virtualenv` package to make standalone environment for each project.
 
@@ -132,7 +132,7 @@ Delete the folder `venv` directly to delete environment
 
 >   直接删除`venv`文件夹即可直接删除虚拟环境
 
-# Conda
+# Option 3: Conda
 
 Conda using the same virtual environment idea, so firstly, you need to generate a new environment
 

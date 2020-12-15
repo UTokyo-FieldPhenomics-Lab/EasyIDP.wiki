@@ -11,9 +11,9 @@ readme.md
 requirements.txt
 ```
 
-Where need to use the package (remember to activate package environment [[environment setup]]):
+Where need to use the package (remember to activate package environment, [[environment setup]]):
 
->   那么在python导入包的部分（记得激活相应的虚拟环境）:
+>   那么在python导入包的部分（记得激活相应的虚拟环境[[environment setup]]）:
 
 ```python
 import sys
