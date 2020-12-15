@@ -14,9 +14,20 @@ The package natively supports using SfM-MVS software project file or folder dire
 
 **Pix4D**
 
-| Default                                                      | Specify                                                      |
-| ------------------------------------------------------------ | ------------------------------------------------------------ |
-| :page_facing_up:project_name_time.p4d<br />:file_folder:project_name_time<br />:wavy_dash::page_facing_up:project_name_time.log<br />:wavy_dash::file_folder:1_initial<br />:wavy_dash::wavy_dash::file_folder:images<br >:wavy_dash::wavy_dash::file_folder:params<br />:wavy_dash::file_folder:2_densification<br />:wavy_dash::wavy_dash::file_folder:3d_mesh<br />:wavy_dash::wavy_dash::file_folder:point_cloud<br />:wavy_dash::wavy_dash::wavy_dash::page_facing_up:project_name_time_densified_point_cloud.ply<br />:wavy_dash::wavy_dash::file_folder:project_data<br />:wavy_dash::file_folder:3_dsm_ortho<br />:wavy_dash::wavy_dash::file_folder:1_dsm<br />:wavy_dash::wavy_dash::wavy_dash::page_facing_up:project_name_time_dsm.tif<br />:wavy_dash::wavy_dash::file_folder:2_mosaic<br />:wavy_dash::wavy_dash::wavy_dash::page_facing_up:project_name_time_mosaic_group1.tif<br />:wavy_dash::file_folder:4_index<br /> | :file_folder:time<br />:wavy_dash::file_folder:images<br >:wavy_dash::file_folder:params<br />:wavy_dash::page_facing_up:project_name_time_densified_point_cloud.ply<br />:wavy_dash::page_facing_up:project_name_time_dsm.tif<br />:wavy_dash::page_facing_up:project_name_time_mosaic_group1.tif<br /> |
+<table>
+<thead>
+  <tr>
+    <th>Default</th>
+    <th>Specify</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td valign="top">:page_facing_up:project_name_time.p4d<br />:file_folder:project_name_time<br />:wavy_dash::page_facing_up:project_name_time.log<br />:wavy_dash::file_folder:1_initial<br />:wavy_dash::wavy_dash::file_folder:images<br >:wavy_dash::wavy_dash::file_folder:params<br />:wavy_dash::file_folder:2_densification<br />:wavy_dash::wavy_dash::file_folder:3d_mesh<br />:wavy_dash::wavy_dash::file_folder:point_cloud<br />:wavy_dash::wavy_dash::wavy_dash::page_facing_up:project_name_time_densified_point_cloud.ply<br />:wavy_dash::wavy_dash::file_folder:project_data<br />:wavy_dash::file_folder:3_dsm_ortho<br />:wavy_dash::wavy_dash::file_folder:1_dsm<br />:wavy_dash::wavy_dash::wavy_dash::page_facing_up:project_name_time_dsm.tif<br />:wavy_dash::wavy_dash::file_folder:2_mosaic<br />:wavy_dash::wavy_dash::wavy_dash::page_facing_up:project_name_time_mosaic_group1.tif<br />:wavy_dash::file_folder:4_index<br /></td>
+    <td valign="top">:file_folder:time<br />:wavy_dash::file_folder:images<br >:wavy_dash::file_folder:params<br />:wavy_dash::page_facing_up:project_name_time_densified_point_cloud.ply<br />:wavy_dash::page_facing_up:project_name_time_dsm.tif<br />:wavy_dash::page_facing_up:project_name_time_mosaic_group1.tif<br /></td>
+  </tr>
+</tbody>
+</table>
 
 # 2. Region of Interest (ROI) Marking
 
