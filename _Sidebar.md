@@ -1,7 +1,7 @@
 # Tutorial
 
-* [[Basic]]
-* [[Advanced]]
+* [[Data Preparation]]
+* [[Package Usage]]
 
 # Python API
 

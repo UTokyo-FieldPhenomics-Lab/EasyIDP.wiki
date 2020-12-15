@@ -83,13 +83,13 @@ The source code of LaTeX paper (论文的​LaTeX​源代码): https://github.c
 
 * [[Installing from PyPi]] (从PyPi安装)
 
-* [[Using source codes]] (直接使用源码)
+* [[Using Source Codes]] (直接使用源码)
 
 
 # Tutorial | 教程
 
-* [[Basic]]
-* [[Advanced]]
+* [[Data Preparation]]
+* [[Package Usage]]
 
 # Python API | 接口
 
