@@ -1,7 +1,7 @@
 # Tutorial
 
-* [[Data Preparation]]
-* [[Package Usage]]
+* [[Data Preparation]] (数据准备)
+* [[Package Usage]] (包使用方法)
 
 # Python API
 
