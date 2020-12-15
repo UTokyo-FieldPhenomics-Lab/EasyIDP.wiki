@@ -13,12 +13,9 @@ The following environment setup are available for either of them, but Conda virt
 > **[重要]** 选其中任意一种就可以，而不是把所有的都做一遍
 
 * Pure Python Environment (纯Python环境)
-
-  * [1] :-1: [Without package management](#Option 1: Without package management (不用包管理)) (不进行包管理) 
-
-  * [2] :ok_hand: [Use `virtualenv` to manage packages](#Option 2: Use virtualenv to manage packages (使用虚拟环境)) (使用虚拟环境进行包管理) 
-
-* [3] :+1: [Conda Environment](#Option 3: Conda) (基于Conda的环境)
+  * [\[1\] Without package management \(不进行包管理\)](#Option-1-Without-package-management-不用包管理)
+  * [\[2\] Use `virtualenv` to manage packages \(使用虚拟环境进行包管理\)](#Option-2-Use-virtualenv-to-manage-packages-使用虚拟环境) 
+* [\[3\] Conda Environment](#Option-3-Conda) 
 
 ---
 
