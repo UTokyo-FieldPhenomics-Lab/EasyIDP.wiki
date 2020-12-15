@@ -17,8 +17,8 @@ The package natively supports using SfM-MVS software project file or folder dire
 <table>
 <thead>
   <tr>
-    <th>Default</th>
-    <th>Specify</th>
+    <th>Default (默认)</th>
+    <th>Specify (自定义)</th>
   </tr>
 </thead>
 <tbody>
@@ -29,9 +29,18 @@ The package natively supports using SfM-MVS software project file or folder dire
 </tbody>
 </table>
 
+
 # 2. Region of Interest (ROI) Marking
 
 ## 2.1 Marking ROI on digital images
+
+The [LabelMe](https://github.com/wkentaro/labelme) is used to mark ROI on digital images, please refer to [releases](https://github.com/wkentaro/labelme/releases) to download the execuatable file.
+
+>   使用[LabelMe](https://github.com/wkentaro/labelme)来进行普通照片的标注，请参考[releases](https://github.com/wkentaro/labelme/releases)来下载可执行的文件。
+
+
+
+the json file could be downloaded [[static/data-preparation/test.json]]
 
 ## 2.2 Marking ROI on point cloud
 
