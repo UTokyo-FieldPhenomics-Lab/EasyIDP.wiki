@@ -1,16 +1,15 @@
-# Contents | 目录
+**Contents | 目录**
 
-- [Contents | 目录](#contents--目录)
-- [1. SfM-MVS software outputs organization](#1-sfm-mvs-software-outputs-organization)
-- [2. Region of Interest (ROI) Marking](#2-region-of-interest-roi-marking)
-  - [2.1 Marking ROI on digital images](#21-marking-roi-on-digital-images)
+- [1. SfM-MVS software outputs organization | 文件管理](#1-sfm-mvs-software-outputs-organization--文件管理)
+- [2. Region of Interest (ROI) Marking | ROI标注](#2-region-of-interest-roi-marking--roi标注)
+  - [2.1 Marking ROI on digital images | 普通相片标注](#21-marking-roi-on-digital-images--普通相片标注)
     - [1) Demo image | 示例图片](#1-demo-image--示例图片)
     - [2) Data annotation | 数据标注](#2-data-annotation--数据标注)
     - [3) Annotation reading | 标注读入](#3-annotation-reading--标注读入)
-  - [2.2 Marking ROI on point cloud](#22-marking-roi-on-point-cloud)
-  - [2.3 Marking ROI on GIS maps](#23-marking-roi-on-gis-maps)
+  - [2.2 Marking ROI on point cloud | 点云标注](#22-marking-roi-on-point-cloud--点云标注)
+  - [2.3 Marking ROI on GIS maps | 地图标注](#23-marking-roi-on-gis-maps--地图标注)
 
-# 1. SfM-MVS software outputs organization
+# 1. SfM-MVS software outputs organization | 文件管理
 
 The package natively supports using SfM-MVS software project file or folder directly. For better field data management of users, the package also accepts specify the path of required files once user putting those outputs into other folders.
 
@@ -34,9 +33,9 @@ The package natively supports using SfM-MVS software project file or folder dire
 </table>
 
 
-# 2. Region of Interest (ROI) Marking
+# 2. Region of Interest (ROI) Marking | ROI标注
 
-## 2.1 Marking ROI on digital images
+## 2.1 Marking ROI on digital images | 普通相片标注
 
 The [LabelMe](https://github.com/wkentaro/labelme) is used to mark ROI on digital images, please refer to [releases](https://github.com/wkentaro/labelme/releases) to download the execuatable file.
 
@@ -44,9 +43,9 @@ The [LabelMe](https://github.com/wkentaro/labelme) is used to mark ROI on digita
 
 ### 1) Demo image | 示例图片
 
-Here is the domo image, and can be download <a href="https://github.com/HowcanoeWang/EasyIDP/wiki/static/data-preparation/labelme_demo_img.JPG" download="labelme_demo_img.JPG">here</a>:
+Here is the domo image, and can be download <a href="https://github.com/HowcanoeWang/EasyIDP/wiki/static/data-preparation/labelme_demo_img.JPG" download="labelme_demo_img.JPG">raw image here</a>:
 
->   示例图片长这样，然后可以从这里<a href="https://github.com/HowcanoeWang/EasyIDP/wiki/static/data-preparation/labelme_demo_img.JPG" download="labelme_demo_img.JPG">下载</a>: 
+>   示例图片长这样，然后可以从这里<a href="https://github.com/HowcanoeWang/EasyIDP/wiki/static/data-preparation/labelme_demo_img.JPG" download="labelme_demo_img.JPG">下载原图</a>: 
 
 [[static/data-preparation/labelme_demo_preview.png]]
 
@@ -143,11 +142,11 @@ It will give the following results, which read the vertex of ROI into python num
 ```
 
 
-## 2.2 Marking ROI on point cloud
+## 2.2 Marking ROI on point cloud | 点云标注
 
 要增加如何读入numpy的代码
 
 提一嘴dxf文件格式
 
-## 2.3 Marking ROI on GIS maps
+## 2.3 Marking ROI on GIS maps | 地图标注
 
