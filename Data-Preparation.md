@@ -8,7 +8,7 @@
     - [3) Annotation reading | 标注读入](#3-annotation-reading--标注读入)
   - [2.2 Marking ROI on point cloud | 点云标注](#22-marking-roi-on-point-cloud--点云标注)
     - [1) Save to TXT file | 保存为TXT格式](#1-save-to-txt-file--保存为txt格式)
-    - [2) Save to DXF file | 保存为DXF格式**](#2-save-to-dxf-file--保存为dxf格式)
+    - [2) Save to DXF file | 保存为DXF格式](#2-save-to-dxf-file--保存为dxf格式)
   - [2.3 Marking ROI on GIS maps | 地图标注](#23-marking-roi-on-gis-maps--地图标注)
 
 # 1. SfM-MVS software outputs organization | 文件管理
@@ -205,7 +205,7 @@ array([[ 7.8769803 , -6.11762094, -0.56869698],
        [ 7.8769803 , -6.11762094, -0.56869698]])
 ```
 
-### 2) Save to DXF file | 保存为DXF格式**
+### 2) Save to DXF file | 保存为DXF格式
 
 **ROI marking | ROI标注**
 
