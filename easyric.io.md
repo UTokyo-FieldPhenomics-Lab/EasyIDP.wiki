@@ -7,6 +7,7 @@
   - [json](#json)
   - [pcd](#pcd)
   - [pix4d](#pix4d)
+    - [Classes](#classes)
   - [plot](#plot)
   - [shp](#shp)
 
@@ -18,28 +19,43 @@
 
 ### Functions
 
-> **def** get_header(*geotiff_path*)
+* **def** get_header(*geotiff_path*)
 
-<table style="border:none">
-<thead>
-  <tr>
-    <th valign="top">Parameters</th>
-    <th valign="top">* **geotiff_path** - the file path of xxx</th>
-  </tr>
-</thead>
-<tbody>
-  <tr>
-    <td valign="top">Returns</td>
-    <td valign="top">None</td>
-  </tr>
-</tbody>
-</table>
+     a function to do sth.
+
+    ```python
+    Parameters
+    ----------
+    geotiff_path: str
+        the path string of target splitting geotiff file
+    ```
+
+    here is the notes additionally
 
 ## json
 
 ## pcd
 
 ## pix4d
+
+### Classes
+
+* **class** Pix4D(*a, b, c*)
+  
+  * **def** \_\_init\_\_(*a, b, c*)
+  
+    ```python
+    Parameters
+    ----------
+    a: int
+        rua
+    b: int
+        rua
+    
+    Returns
+    --------
+    None
+    ```
 
 ## plot
 
