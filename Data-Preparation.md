@@ -7,6 +7,8 @@
     - [2) Data annotation | 数据标注](#2-data-annotation--数据标注)
     - [3) Annotation reading | 标注读入](#3-annotation-reading--标注读入)
   - [2.2 Marking ROI on point cloud | 点云标注](#22-marking-roi-on-point-cloud--点云标注)
+    - [1) Save to TXT file | 保存为TXT格式](#1-save-to-txt-file--保存为txt格式)
+    - [2) Save to DXF file | 保存为DXF格式**](#2-save-to-dxf-file--保存为dxf格式)
   - [2.3 Marking ROI on GIS maps | 地图标注](#23-marking-roi-on-gis-maps--地图标注)
 
 # 1. SfM-MVS software outputs organization | 文件管理
@@ -144,9 +146,74 @@ It will give the following results, which read the vertex of ROI into python num
 
 ## 2.2 Marking ROI on point cloud | 点云标注
 
-要增加如何读入numpy的代码
+The open source software [CloudCompare](http://cloudcompare.org/) is used to mark ROI on point clouds based on point picking. There are two possible ways to do: a) save picked points to txt file; b) save picked points to dxf file (AutoCAD 3D).
 
-提一嘴dxf文件格式
+
+> 一个开源的软件[CloudCompare](http://cloudcompare.org/)被用来标注点云的ROI。目前有两种可能的方式：把点保存为txt格式，或者保存为dxf格式(AutoCAD 3D)。
+
+### 1) Save to TXT file | 保存为TXT格式
+
+**ROI marking | ROI标注**
+
+The steps to getting a txt file is as follows, by using `pick several points` tools to pick points and saving only `x,y,z` to txt file.
+
+> 下面的动图展示了获取txt文件的步骤，通过使用`多点选取`工具来选点并在保存时选择保存为`x,y,z`格式
+
+[[static/data-preparation/cc_mark_txt.gif]]
+
+**Attention**：it is recommend to make only one ROI in one TXT file which benefits for ROI management, unless you have advanced python data processing skills to deal with mixed ROIs in one TXT file.
+
+> **注意**：建议每个ROI单独保存为一个TXT文件，这有助于后续的文件管理。除非用户有进阶的Python数据处理基础，能够处理所有的ROI混合在一个文件中的情况。
+
+**ROI reading | ROI读取**
+
+The produced TXT file looks like this, including 4 vertex by (x, y, z)
+
+> 生成的TXT文件如下所示，包含了四个顶点的XYZ坐标
+
+```
+7.876980304718,-6.117620944977,-0.568696975708
+8.262033462524,-8.053977966309,-0.585714340210
+10.198881149292,-7.656465530396,-0.626638412476
+9.816680908203,-5.730380535126,-0.562286376953
+```
+
+It can be loaded by Numpy directly:
+
+> 上面的文件可以直接被numpy读取
+
+```python
+>>> test_data = np.loadtxt(r'picking_list.txt', delimiter=',')
+>>> test_data
+array([[ 7.8769803 , -6.11762094, -0.56869698],
+       [ 8.26203346, -8.05397797, -0.58571434],
+       [10.19888115, -7.65646553, -0.62663841],
+       [ 9.81668091, -5.73038054, -0.56228638]])
+```
+
+However, the definition of polygon requires the first point should be the last points, so an extra step is required to making it an acceptable polygon shape
+
+> 但是，根据多边形的定义，起始点和终止点应该是一样的，所以还需要以下额外的步骤，来使得上述符合多边形的定义：
+
+```python
+>>> poly_data = np.append(test_data, test_data[0,:][None,:], axis = 0)
+>>> poly_data
+array([[ 7.8769803 , -6.11762094, -0.56869698],
+       [ 8.26203346, -8.05397797, -0.58571434],
+       [10.19888115, -7.65646553, -0.62663841],
+       [ 9.81668091, -5.73038054, -0.56228638],
+       [ 7.8769803 , -6.11762094, -0.56869698]])
+```
+
+### 2) Save to DXF file | 保存为DXF格式**
+
+**ROI marking | ROI标注**
+
+Compared with previous TXT method, the DXF file can be loaded directly by CloudCompare and other 3D softwares, **however**, currently there is a bug exists with Python `ezdxf` package, which is unable to load CloudCompare produced `*.dxf` file, we have reported this to the developer: https://github.com/mozman/ezdxf/issues/278, this function will be provided later.
+
+> 和上面的TXT方法比起来，大部分的3D软件都支持直接打开DXF文件，**但是**目前Python的`exdxf`库有一个bug，无法识别CloudCompare生成的`*.dxf`文件，我们已经将他提交给官方，后续会支持这一方式。
+
+[[static/data-preparation/cc_mark_dxf.gif]]
 
 ## 2.3 Marking ROI on GIS maps | 地图标注
 
