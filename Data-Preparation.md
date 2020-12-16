@@ -1,10 +1,14 @@
 # Contents | 目录
 
--   [1. SfM-MVS software outputs organization | 三维重建软件输出文件整理](#1-sfm-mvs-software-outputs-organization)
--   [2. Region of Interest \(ROI\) Marking | 感兴趣区域标注](#2-Region-of-Interest-ROI-Marking)
-    -   [2.1 Marking ROI on digital images | 普通照片上的ROI标注](#2-1-Marking-ROI-on-digital-images)
-    -   [2.2 Marking ROI on point cloud | 点云上的ROI标注](#2-2-Marking-ROI-on-point-cloud)
-    -   [2.3 Marking ROI on GIS maps | 地图上的ROI标注](#2-3-Marking-ROI-on-GIS-maps)
+- [Contents | 目录](#contents--目录)
+- [1. SfM-MVS software outputs organization](#1-sfm-mvs-software-outputs-organization)
+- [2. Region of Interest (ROI) Marking](#2-region-of-interest-roi-marking)
+  - [2.1 Marking ROI on digital images](#21-marking-roi-on-digital-images)
+    - [1) Demo image | 示例图片](#1-demo-image--示例图片)
+    - [2) Data annotation | 数据标注](#2-data-annotation--数据标注)
+    - [3) Annotation reading | 标注读入](#3-annotation-reading--标注读入)
+  - [2.2 Marking ROI on point cloud](#22-marking-roi-on-point-cloud)
+  - [2.3 Marking ROI on GIS maps](#23-marking-roi-on-gis-maps)
 
 # 1. SfM-MVS software outputs organization
 
@@ -36,11 +40,108 @@ The package natively supports using SfM-MVS software project file or folder dire
 
 The [LabelMe](https://github.com/wkentaro/labelme) is used to mark ROI on digital images, please refer to [releases](https://github.com/wkentaro/labelme/releases) to download the execuatable file.
 
->   使用[LabelMe](https://github.com/wkentaro/labelme)来进行普通照片的标注，请参考[releases](https://github.com/wkentaro/labelme/releases)来下载可执行的文件。
+> 使用[LabelMe](https://github.com/wkentaro/labelme)来进行普通照片的标注，请参考[releases](https://github.com/wkentaro/labelme/releases)来下载可执行的文件。
 
+### 1) Demo image | 示例图片
 
+Here is the domo image, and can be download <a href="https://github.com/HowcanoeWang/EasyIDP/wiki/static/data-preparation/labelme_demo_img.JPG" download="labelme_demo_img.JPG">here</a>:
 
-the json file could be downloaded [[static/data-preparation/test.json]]
+>   示例图片长这样，然后可以从这里<a href="https://github.com/HowcanoeWang/EasyIDP/wiki/static/data-preparation/labelme_demo_img.JPG" download="labelme_demo_img.JPG">下载</a>: 
+
+[[static/data-preparation/labelme_demo_img.JPG]]
+
+### 2) Data annotation | 数据标注
+
+Firstly, before marking, remember to **cancel** the option `Save with image data`, otherwise it will save full image data into final annotation json file and making the file size from 1kb to >5MB, unless you decide to share the annotation data without providing original image.
+
+> 在标注之前，记得要先取消勾选`保存图像数据`这个选项,不然软件会把所有的图像数据转换成字符串保存到生成的json标注文件内，然后把文件大小从1kb膨胀到至少5MB以上(根据原始图像大小而定)，除非特地为了分享标注数据时免去共享原始图片。
+
+[[static/data-perparation/labelme_cancel_save_img_data.png]]
+
+Then follow the aninamtion below to mark key points of ROI
+> 然后按照下面的动图来标注ROI的关键边界点
+
+[[static/data-preparation/labelme_mark.gif]]
+
+It will save a annotation json file like below:
+
+> 之后软件会保存如下标注结果：
+
+```json
+{
+  "version": "4.5.6",
+  "flags": {},
+  "shapes": [
+    {
+      "label": "1",
+      "points": [
+        [
+          2447.239263803681,
+          1369.325153374233
+        ],
+        [
+          2469.9386503067485,
+          1628.2208588957053
+        ],
+        [
+          2730.0613496932515,
+          1605.5214723926379
+        ],
+        [
+          2703.0674846625766,
+          1348.4662576687115
+        ]
+      ],
+      "group_id": null,
+      "shape_type": "polygon",
+      "flags": {}
+    }
+  ],
+  "imagePath": "labelme_demo_img.JPG",
+  "imageData": null,
+  "imageHeight": 3456,
+  "imageWidth": 4608
+}
+```
+
+The json file could be downloaded <a href="https://github.com/HowcanoeWang/EasyIDP/wiki/static/data-preparation/labelme_demo_img.json" download="labelme_demo_img.json">here</a>
+
+> 生成的Json文件也可以从这里直接<a href="https://github.com/HowcanoeWang/EasyIDP/wiki/static/data-preparation/labelme_demo_img.json" download="labelme_demo_img.json">下载</a>
+
+### 3) Annotation reading | 标注读入
+
+Currently, the reading function hasn't been implemented into `easyric` package, it will be supported later in `easyidp` version, but users can using the following codes to read json file into python:
+
+> 目前json数据的读取还没有整合到当前的`easyric`包里面，之后重构的`easyidp`版本会囊括，目前用户可以使用下面的代码来读取近python：
+
+```python
+import json
+import numpy as np
+
+def load_json(json_path):
+    with open(json_path) as f:
+        js = json.load(f)
+        ground_poly = js['shapes'][0]['points']
+        
+    return np.asarray(ground_poly)
+
+if __name__ == '__main__':
+    json_file = 'labelme_demo_img.json'
+    poly = load_json(json_file)
+    print(poly)
+```
+
+It will give the following results, which read the vertex of ROI into python numpy ndarray.
+
+> 上面的代码会返回如下的结果，即把ROI的顶点给读取为numpy的ndarray格式
+
+```python
+[[2447.2392638  1369.32515337]
+ [2469.93865031 1628.2208589 ]
+ [2730.06134969 1605.52147239]
+ [2703.06748466 1348.46625767]]
+```
+
 
 ## 2.2 Marking ROI on point cloud
 
