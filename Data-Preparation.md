@@ -48,7 +48,7 @@ Here is the domo image, and can be download <a href="https://github.com/Howcanoe
 
 >   示例图片长这样，然后可以从这里<a href="https://github.com/HowcanoeWang/EasyIDP/wiki/static/data-preparation/labelme_demo_img.JPG" download="labelme_demo_img.JPG">下载</a>: 
 
-[[static/data-preparation/labelme_demo_img.JPG]]
+[[static/data-preparation/labelme_demo_preview.png]]
 
 ### 2) Data annotation | 数据标注
 
@@ -56,7 +56,7 @@ Firstly, before marking, remember to **cancel** the option `Save with image data
 
 > 在标注之前，记得要先取消勾选`保存图像数据`这个选项,不然软件会把所有的图像数据转换成字符串保存到生成的json标注文件内，然后把文件大小从1kb膨胀到至少5MB以上(根据原始图像大小而定)，除非特地为了分享标注数据时免去共享原始图片。
 
-[[static/data-perparation/labelme_cancel_save_img_data.png]]
+[[static/data-preparation/labelme_cancel_save_img_data.png]]
 
 Then follow the aninamtion below to mark key points of ROI
 > 然后按照下面的动图来标注ROI的关键边界点
