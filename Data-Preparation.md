@@ -270,7 +270,7 @@ Repeat previous steps until all ROI are marked.
 
 **Tips | 小技巧**
 
-* Move or duplicate ROI (移动或复制ROI)
+* **Move or duplicate ROI (移动或复制ROI)**
   
   Activate `Advanced digitizing toolbar` and `Attributes toolbar` in `view -> toolbars` if not activated
 
@@ -282,7 +282,7 @@ Repeat previous steps until all ROI are marked.
 
   > 关键点：点击`属性工具`里面的`用区域或单点选择形状`按钮，选中的形状的顶点会变成红叉；点击`高级数字化工具栏`里面的`复制和移动形状`按钮，旁边的下拉菜单提供移动和复制的转换
 
-* Make advanced shape ROI (制作特定形状的ROI)
+* **Make advanced shape ROI (制作特定形状的ROI)**
 
   Activate `Shape digitizing toolbar` in `view -> toolbars` and if not activated
 
@@ -290,7 +290,63 @@ Repeat previous steps until all ROI are marked.
 
   [[static/data-preparation/qgis_adv_roi.gif]]
 
+  It provides advanced options for circular string, add circle, add ellipse, add rectangle, and add regular polygon.
+
+  > 提供了创建更高级的圆弧、圆、椭圆、矩形(直角)和常规多边形的工具
+
 ### 2) Read shp file | 导入shp文件
 
-% how to make 90 degree rectangle: https://gis.stackexchange.com/questions/14150/how-to-create-polygons-with-straight-lines-and-right-angles-in-qgis
+Please refer [[using source codes]] before importing `easyric` packages
 
+> 导入包之前，请参考如何使用源码([[using source codes]])
+
+**Read shp to 2D coordinate | 读成2D坐标**
+
+Read the data of `*.shp` directly, in this example, the `plots.shp` file using default projection system EPSG 4326 which default value is (latitude, longitude), and is different with DOM coordinate system (UTM 54N).
+
+> 这部分直接读取`*.shp`文件里面的数据，在这个示例里，`plots.shp`用的是默认的经纬度坐标系统，和地图用的UTM 54N坐标系并不一致
+
+```python
+>>> from easyric.io import shp
+
+>>> plot = shp.read_shp2d(r'roi/plots.shp')
+[io][shp][fields] Shp fields: {'plot_id': 0}
+[io][shp][proj] find ESRI projection file roi/plots.prj, and successfully obtain projection ellipsoidal
+>>> plot.keys()
+dict_keys(['N1W1', 'N1W2', 'N1W3', ... , 'S4E5', 'S4E6', 'S4E7'])
+>>> plot['N1W2']
+array([[ 35.73473289, 139.54053488],
+       [ 35.73473691, 139.54055632],
+       [ 35.73471937, 139.54056118],
+       [ 35.73471541, 139.54053963],
+       [ 35.73473289, 139.54053488]])
+```
+
+**Read shp to 3D coordinate | 读成3D坐标**
+
+The shp file only provides 2D coordinates, while 3D geography coordinates is needed for further calculation. The DSM can provides the height value. And the 3D coordinates can be obtained by combining shp and DSM file together. For more details about this, please refer to [[package usage]] and [[easyric.io]]
+
+> shp文件仅仅能提供二维坐标，但是三维的地理空间坐标在后续的计算中也是很有用的。而DSM恰好可以提供高度值，因此整合两个文件到一起获取三维坐标是可行的。更相信的信息，可以参考[[package usage]]和[[easyric.io]]。
+
+```python
+>>> from easyric.objects import Pix4D
+
+# init the Pix4D projects
+>>> project_path = r"."
+>>> project_name = "hasu_tanashi_20170525_Ins1RGB_30m"
+>>> raw_img_folder=f"{project_path}/photos"
+>>> param_folder = f"{project_path}/params"
+>>> shp_file = r"roi/plots.shp"
+
+>>> p4d = Pix4D(project_path=project_path, raw_img_path=raw_img_folder,  project_name=project_name, param_folder=param_folder)
+
+>>> plots = p4d.read_shp3d(shp_path=shp_file, get_z_by='all', shp_proj=pyproj.CRS.from_epsg(4326))
+
+# change to shp coordinates (latitude, longitude) to GIS map coordinates (UTM 54N)
+>>> print(plots['N1E1'])
+array([[ 368020.2974959 , 3955511.61264302, 97.56272272],
+       [ 368022.24288365, 3955512.02973983, 97.56272272],
+       [ 368022.65361232, 3955510.07798313, 97.56272272],
+       [ 368020.69867274, 3955509.66725421, 97.56272272],
+       [ 368020.2974959 , 3955511.61264302, 97.56272272]]
+```
