@@ -143,13 +143,24 @@ It will give the following results, which read the vertex of ROI into python num
  [2703.06748466 1348.46625767]]
 ```
 
+Also, users can use any other software which can displace the coordinates where mouse hovered on, and recording the points directly in python codes, for the example below:
+
+> 当然，用户也可以选取其他可以显示鼠标悬停坐标的软件，然后直接把坐标值记录在代码里，如下：
+
+```python
+import numpy as np
+
+np.asarray([[1065, 1875], [...], [...], ])
+```
+
+[[static/data-preparation/gimp_coord.png]]
+
 
 ## 2.2 Marking ROI on point cloud | 点云标注
 
-The open source software [CloudCompare](http://cloudcompare.org/) is used to mark ROI on point clouds based on point picking. There are two possible ways to do: a) save picked points to txt file; b) save picked points to dxf file (AutoCAD 3D).
+The open source software [CloudCompare](http://cloudcompare.org/) is used to mark ROI on point clouds based on point picking. There are two possible ways to do: a) save picked points to txt file; b) save picked points to dxf file (AutoCAD 3D). Users can also choosing other 3D software which can obtain the point coordinates, and saving `x,y,z` points to `*.txt` file, please refer **ROI reading** below for example, or produce standard 3D polyline `*.dxf` files.
 
-
-> 一个开源的软件[CloudCompare](http://cloudcompare.org/)被用来标注点云的ROI。目前有两种可能的方式：把点保存为txt格式，或者保存为dxf格式(AutoCAD 3D)。
+> 一个开源的软件[CloudCompare](http://cloudcompare.org/)被用来标注点云的ROI。目前有两种可能的方式：把点保存为txt格式，或者保存为dxf格式(AutoCAD 3D)。用户也可以选择其他能够获取点坐标的3D软件，并且把点保存为`*.txt`文件(参考下面**ROI读取**部分)，或者生成标准的`*.dxf`文件格式。
 
 ### 1) Save to TXT file | 保存为TXT格式
 
@@ -209,11 +220,39 @@ array([[ 7.8769803 , -6.11762094, -0.56869698],
 
 **ROI marking | ROI标注**
 
-Compared with previous TXT method, the DXF file can be loaded directly by CloudCompare and other 3D softwares, **however**, currently there is a bug exists with Python `ezdxf` package, which is unable to load CloudCompare produced `*.dxf` file, we have reported this to the developer: https://github.com/mozman/ezdxf/issues/278, this function will be provided later.
+Compared with previous TXT method, the DXF file can be loaded directly by CloudCompare and other 3D softwares, **however**, currently there is a bug exists with CloudCompare, which is unable to produce a standard `*.dxf` file that python can read, we have reported this to the developer: https://github.com/CloudCompare/CloudCompare/issues/1373, this function will be provided later.
 
-> 和上面的TXT方法比起来，大部分的3D软件都支持直接打开DXF文件，**但是**目前Python的`exdxf`库有一个bug，无法识别CloudCompare生成的`*.dxf`文件，我们已经将他提交给官方，后续会支持这一方式。
+> 和上面的TXT方法比起来，大部分的3D软件都支持直接打开DXF文件，**但是**目前CloudCompare生成的`*.dxf`文件有一个错误，无法生成标准的DXF文件，我们已经将他提交给官方https://github.com/CloudCompare/CloudCompare/issues/1373，待官方修复后，后续会支持这一方式。
 
 [[static/data-preparation/cc_mark_dxf.gif]]
 
+**Attention**: You don't need to "close" the polyline, what the `easyidp` package requires is the vertex of polygon, the package will automatically generated a standard polygon when reading the dxf files
+
+> **注意**：不需要闭合选区，只需要标注上及各顶点即可，`easyidp`这个包会自动的生成闭合多边形文件。
+
 ## 2.3 Marking ROI on GIS maps | 地图标注
+
+The open source [QGIS](https://www.qgis.org/en/site) is used to make `*.shp` file of ROI on GIS maps, including DOM and DSM. Users can also select any other GIS software which produces standard `*.shp` file. The example map data can be downloaded from [here](https://github.com/HowcanoeWang/EasyIDP/releases/download/v0.1-alpha/lotus_170525.zip):
+
+> 开源的[QGIS](https://www.qgis.org/en/site)软件被用来制作正射图和地形图标注的Shp文件。用户也可以使用其他可以生成标准Shp文件的GIS软件来达到这个目的。示例用的地图可以从[这里下载](https://github.com/HowcanoeWang/EasyIDP/releases/download/v0.1-alpha/lotus_170525.zip)。
+
+Firstly, loading the maps into QGIS software:
+
+> 首先，需要把地图载入进来
+
+[[static/data-preparation/qgis_load_map.png]]
+
+And activate "digitizing toolbar" if not activated
+
+> 然后激活`数字化工具栏`如果之前没有激活的话
+
+[[static/data-preparation/qgis_activate_toolbar.png]]
+
+Then clicking `new shapefile layer` in the `Data Source Manager Toolbar`, specify the shp file name and path, changing geometry type to `polygon` and projection system to `Project: xxx`, and add a text field called label, press ok to finish.
+
+> 然后点击`数据源管理工具`里面的`新形状文件图层`，指定shp文件的路径和文件名，把几何类型改为`多边形`，然后投影系统改为`跟随系统`(即刚刚导入的地图投影系统)，增加一个叫`label`的文字字段，点击确定。
+
+[[static/data-preparation/qgis_init_shp.gif]]
+
+% how to make 90 degree rectangle: https://gis.stackexchange.com/questions/14150/how-to-create-polygons-with-straight-lines-and-right-angles-in-qgis
 
