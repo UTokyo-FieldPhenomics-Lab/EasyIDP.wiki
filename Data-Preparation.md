@@ -10,6 +10,8 @@
     - [1) Save to TXT file | 保存为TXT格式](#1-save-to-txt-file--保存为txt格式)
     - [2) Save to DXF file | 保存为DXF格式](#2-save-to-dxf-file--保存为dxf格式)
   - [2.3 Marking ROI on GIS maps | 地图标注](#23-marking-roi-on-gis-maps--地图标注)
+    - [1) Add Polygons | 添加多边形](#1-add-polygons--添加多边形)
+    - [2) Read shp file | 导入shp文件](#2-read-shp-file--导入shp文件)
 
 # 1. SfM-MVS software outputs organization | 文件管理
 
@@ -153,7 +155,7 @@ import numpy as np
 np.asarray([[1065, 1875], [...], [...], ])
 ```
 
-[[static/data-preparation/gimp_coord.png]]
+[[static/data-preparation/gimp_coord.jpg]]
 
 
 ## 2.2 Marking ROI on point cloud | 点云标注
@@ -238,21 +240,57 @@ The open source [QGIS](https://www.qgis.org/en/site) is used to make `*.shp` fil
 
 Firstly, loading the maps into QGIS software:
 
+### 1) Add Polygons | 添加多边形
+
 > 首先，需要把地图载入进来
 
 [[static/data-preparation/qgis_load_map.png]]
 
-And activate "digitizing toolbar" if not activated
+And activate `digitizing toolbar` in `view -> toolbars` if not activated
 
-> 然后激活`数字化工具栏`如果之前没有激活的话
+> 然后激活`数字化工具栏`如果之前没有激活的话(在`view -> toolbars`里)
 
 [[static/data-preparation/qgis_activate_toolbar.png]]
 
-Then clicking `new shapefile layer` in the `Data Source Manager Toolbar`, specify the shp file name and path, changing geometry type to `polygon` and projection system to `Project: xxx`, and add a text field called label, press ok to finish.
+Then clicking `new shapefile layer` in the `Data Source Manager Toolbar`, specify the shp file name and path, changing geometry type to `polygon` and projection system to `Project: xxx`, and add a text field called label (or delete original `id` if you want), press ok to finish.
 
-> 然后点击`数据源管理工具`里面的`新形状文件图层`，指定shp文件的路径和文件名，把几何类型改为`多边形`，然后投影系统改为`跟随系统`(即刚刚导入的地图投影系统)，增加一个叫`label`的文字字段，点击确定。
+> 然后点击`数据源管理工具`里面的`新形状文件图层`，指定shp文件的路径和文件名，把几何类型改为`多边形`，然后投影系统改为`跟随系统`(即刚刚导入的地图投影系统)，增加一个叫`label`的文字字段(也可以删掉之前自带的`id`字段)，点击确定。
 
 [[static/data-preparation/qgis_init_shp.gif]]
+
+Click `Toggle Editing` in the `Digitizing toolbar`, then click `add polygon feature` button, the mouse will change to scope symbol, clicking the vertex of roi, right click to close polygon, and type labels to finish.
+
+> 点击`数字化工具栏`中的`切换编辑`按钮开启shp编辑模式，然后点击`增加多边形特征`按钮，鼠标此时会变成准星，然后点击ROI的几个定点后，用鼠标右键来结束编辑，并填上该roi的标签
+
+[[static/data-preparation/qgis_add_roi.gif]]
+
+Repeat previous steps until all ROI are marked.
+
+> 重复以上步骤，直到地图中所有的ROI都被标上了
+
+**Tips | 小技巧**
+
+* Move or duplicate ROI (移动或复制ROI)
+  
+  Activate `Advanced digitizing toolbar` and `Attributes toolbar` in `view -> toolbars` if not activated
+
+  > 激活`高级数字化工具栏`和`属性工具栏`如果之前没有激活的话(在`view -> toolbars`里)
+
+  [[static/data-preparation/qgis_mv_roi.gif]]
+
+  Keypoints: click `Select feature by area or single click` button in `Attributes toolbar`, and select target roi (its vertex will change to red cross after selection); click `copy and move feature` button in `advanced digitizing toolbar`, the dropdown column will switch between move and copy.
+
+  > 关键点：点击`属性工具`里面的`用区域或单点选择形状`按钮，选中的形状的顶点会变成红叉；点击`高级数字化工具栏`里面的`复制和移动形状`按钮，旁边的下拉菜单提供移动和复制的转换
+
+* Make advanced shape ROI (制作特定形状的ROI)
+
+  Activate `Shape digitizing toolbar` in `view -> toolbars` and if not activated
+
+  > 激活`形状数字化工具栏`如果之前没有激活的话(在`view -> toolbars`里)
+
+  [[static/data-preparation/qgis_adv_roi.gif]]
+
+### 2) Read shp file | 导入shp文件
 
 % how to make 90 degree rectangle: https://gis.stackexchange.com/questions/14150/how-to-create-polygons-with-straight-lines-and-right-angles-in-qgis
 
