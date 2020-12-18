@@ -101,7 +101,7 @@ The latest version of `easyidp` is under rebuild, and most of the APIs of `easyr
 Previous version (较老的版本):
 
 - [[easyric.calculation]]
-- [[easyric.easyric_lite]]
+- [[easyric.caas_lite]]
 - [[easyric.external]]
 - [[easyric.io]]
 - [[easyric.objects]]

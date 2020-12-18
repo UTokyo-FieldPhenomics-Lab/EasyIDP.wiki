@@ -12,7 +12,7 @@
 # Python API | 接口
 
 * [[easyric.calculation]]
-* [[easyric.easyric_lite]]
+* [[easyric.caas_lite]]
 * [[easyric.external]]
 * [[easyric.io]]
 * [[easyric.objects]]

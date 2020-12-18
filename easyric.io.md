@@ -8,7 +8,6 @@
     - [get_imarray()](#get-imarray)
     - [point_query()](#point-query)
     - [mean_values()](#mean-values)
-    - [percentile_min()](#percentile-min)
     - [min_values()](#min-values)
     - [geo2pixel()](#geo2pixel)
     - [pixel2geo()](#pixel2geo)
@@ -140,7 +139,7 @@ To be continued.
     # depends on the input variable :point_hv:
   ```
 
-* **def** mean_values(*geotiff_path, polygon='all', geo_head=None*)<a name='mean_values'></a>
+* **def** mean_values(*geotiff_path, polygon='all', geo_head=None*)<a name='mean-values'></a>
 
   A function to calculate the mean value (e.g. mean height in DSM) within a given polygon
 
@@ -181,18 +180,195 @@ To be continued.
     # depends on the input type of parameter polygon
   ```
 
-* **def** percentile_min(*data*)<a name='percentile-min'></a>
-
 * **def** min_values(*geotiff_path, polygon='all', geo_head=None*)<a name='min-values'></a>
+
+  A function to calculate the minimum values in given polygon range. If parameter `polygon='all'`, then calculate the minimum value of whole map.
+
+  > 一个用来计算给定多边形区域内最小值的函数，如果polygon参数给的是`polygon='all'`，那么就计算整张地图的最小值
+
+  ```python
+  Parameters
+  ----------
+  geotiff_path: str
+    # the path string of target splitting geotiff file
+    e.g.: 'C:/path/to/geotiff.tif'
+
+  polygon: str | np.ndarray | list
+    # the given polygon to calculate the mean values
+    if is str and == 'all': 
+        # calculate the mean of full maps
+        return: float
+    if is np.ndarray:
+        # The ndarray should be the vertex of polygon
+        return float
+    if is list, and element is np.ndarray:
+        # the list that contains many polygons
+        return [float1, float2, ...]
+
+  geo_head: dict [optional]
+    # once the geo_head has been readed before, using this to specify 
+    # the outputs of get_header() to avoid read it again. 
+    # If giving None, it will using get_header to read again.
+    e.g.: header = get_header('C:/path/to/geotiff.tif')
+
+  Returns
+  -------
+  z_min: float | list
+  # depends on the input type of parameter polygon
+  ```
 
 * **def** geo2pixel(*points_hv, geo_head*)<a name='geo2pixel'></a>
 
+  Convert 3D geo coordinate to geotiff pixel coordinate (horizontal, vertical)
+
+  > 把地理空间的三维坐标转换为地图影像上面的2D像素坐标(水平像素，垂直像素)
+
+  ```python
+  Parameters
+  ----------
+  points_hv: np.array
+    # numpy nx3 array, [x, y, z] points or nx2 array [x, y]
+    e.g.: np.array[[x1, y1, z1],
+                   [x2, y2, z2],
+                   ...
+                   [xn, yn, zn]]
+  geo_head: dict
+    # the geotiff head dictionary from io.geotiff.get_header() function
+
+  Returns
+  -------
+  pixel: np.ndarray(dtype=int)
+    # The ndarray pixel position of these points (horizontal, vertical)
+    #   Please note: gis coordinate, horizontal is x axis, vertical is y axis, origin at left upper
+    #   To clip image ndarray, the first columns is vertical pixel (along height),
+    #       then second columns is horizontal pixel number (along width),
+    #       the third columns is 3 or 4 bands (RGB, alpha),
+    #       the x and y is reversed compared with gis coordinates.
+    #       This function has already do this reverse, so that you can use the output directly.
+    e.g.: np.array[[h1, v1],
+                   [h2, v2],
+                   ...
+                   [hn, vn]]
+
+  Examples
+  --------
+  >>> geo_head = easyric.io.geotiff.get_header('dom_path.tiff')
+  >>> gis_coord = np.asarray([(x1, y1), ..., (xn, yn)])  # x is horizonal, y is vertical
+  >>> photo_ndarray = skimage.io.imread('img_path.jpg')
+  (h, w, 4) ndarray  # please note the axes differences
+  >>> pixel_coord = geo2pixel(gis_coord, geo_head)
+  (horizontal, vertical) ndarray
+  # then you can used the outputs with reverse 0 and 1 axis
+  >>> region_of_interest = photo_ndarray[pixel_coord[:,1], pixel_coord[:,0], 0:3]
+  ```
+
 * **def** pixel2geo(*points_hv, geo_head*)<a name='pixel2geo'></a>
+
+  convert geotiff pixel coordinate (horizontal, vertical) to 3D geo coordinate (x, y, z), please refer [[easyric.io#geo2pixel]] for more detailed explanation of parameters
+
+  > 把地图影像上面的像素坐标(水平，垂直)转换为三维地理空间坐标(x, y, z)，请参考[[easyric.io#geo2pixel]]来获取更多参数的信息
+
+  ```python
+  Parameters
+  ----------
+  points_hv: np.ndarray
+    # numpy nx2 array, [horizontal, vertical] points
+    e.g.: np.array[[h1, v1],
+                   [h2, v2],
+                   ...
+                   [hn, vn]]
+  
+  geo_head: dict
+    # the geotiff head dictionary from io.geotiff.get_header() function
+
+  Returns
+  -------
+  gis_geo: np.ndarray
+    # The ndarray 3D geo position of these points
+    e.g.: np.array[[x1, y1, z1],
+                   [x2, y2, z2],
+                   ...
+                   [xn, yn, zn]]
+  ```
 
 * **def** imarray_clip(*imarray, polygon_hv*)<a name='imarray-clip'></a>
 
+  clip a given ndarray image by given polygon pixel positions
+
+  > 通过给定多边形区域的像素坐标，来从地图中裁剪对应的区域
+
+  **Warning**: Current version needs to load full maps into memory and then cut, which is not suitable for huge geotiff data. It has already been updated to pixel by pixel searching [[easyric.caas_lite]], will be released in the future version.
+
+  > 目前的版本需要把地图的所有数据都加载到内存之后才能进行裁剪操作，目前已经在[[easyric.caas_lite]]中实现了像素到像素的局部读取，将会在之后放出
+
+  ```python
+  Parameters
+  ----------
+  imarray: np.ndarray
+    # the image data to be clipped
+    e.g.: img_data = get_imarray('C:/path/to/geotiff.tif')
+
+  polygon: np.ndarray
+    # pixel position of boundary point, (horizontal, vertical) which reverted the imarray axis 0 to 1
+    e.g.: np.array[[h1, v1],
+                   [h2, v2],
+                   ...
+                   [hn, vn]]
+
+  Returns
+  -------
+  imarray_out: np.ndarray
+    # the image matrix data
+  
+  roi_offset: np.ndarray
+    # the offset (left top corner) of clipped sectors in original maps
+    e.g.: np.array([h_offset, v_offset])
+  ```
+
 * **def** clip_roi(*roi_polygon_hv, geotiff, is_geo=False, geo_head=None*)<a name='clip-roi'></a>
 
+  An advanced wrapper for previous `imarray_clip()`, can be used directly on GIS maps. 
+
+  > 一个用来直接处理GIS地图的高级封装，基于前面的`imarray_clip()`函数。
+  
+  **Warning**: If you have several polygons to processing, please processing a list contains those polygons, rather than using for loops outside this function. (as mentioned in `imarray_clip()` it will read full maps each time). But it will be fixed in the future version
+  
+  > **注意**：如果需要批量处理一些多边形，请把这些多边形放到一个`list`里直接传入，他会自动迭代处理，而不是写一个for循环来反复调用这个函数(在`imarray_clip()`中提到，每次裁剪都会调取一整张图片，循环调用会带来不必要的性能开销)。但是在新版本中会修复这个问题。
+
+  ```python
+  Parameters
+  ----------
+  roi_polygon_hv: np.ndarray | list
+    # please do not use "for loops" outside to iterate a list of polygon, for example:
+    e.g.: >>> polygon_list= [poly1, poly2, ...]
+          # the not properate usage:
+          >>> for poly in polgon_list:
+          >>> ... clip_roi(poly, dsm_path, ...)
+          # the recommended usage:
+          >>> clip_roi(polygon_list, dsm_path, ...)
+  
+  geotiff: str | np.ndarray
+    # string of geotiff file path or read geotiff image data
+
+  is_geo: bool [optional]
+    # the unit of polygon numpy
+    #   False = 2D pixel coordinate of DOM/DSM
+    #   True  = 3D Geo coordinate
+
+  geo_head: dict [optional]
+    # the geotiff head dictionary from io.geotiff.get_header() function
+
+  Returns
+  -------
+  imarrays: list
+    # the list contains imarray of imarry_clip
+    e.g. [imarray1, imarray2, ...]
+  
+  offsets: list
+    # the list contains offset of imarry_clip
+    e.g. [offset1, offset2, ...]
+
+  ```
 ## json
 
 **Functions | 函数**
@@ -215,7 +391,7 @@ To be continued.
 
 * **def** read_cicp(*cicp_path*)<a name='read-cicp'></a>
 
-* **def** read_ccp(*ccp_path*)<a name='read-cpp'></a>
+* **def** read_ccp(*ccp_path*)<a name='read-ccp'></a>
 
 ## plot
 
