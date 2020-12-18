@@ -4,31 +4,31 @@
 - [Tutorial | 教程](#tutorial--教程)
 - [References | 参考](#references--参考)
   - [geotiff](#geotiff)
-    - [get_header()](#get-header)
-    - [get_imarray()](#get-imarray)
-    - [point_query()](#point-query)
-    - [mean_values()](#mean-values)
-    - [min_values()](#min-values)
-    - [geo2pixel()](#geo2pixel)
-    - [pixel2geo()](#pixel2geo)
-    - [imarray_clip()](#imarray-clip)
-    - [clip_roi()](#clip-roi)
+    - [def get_header()](#get-header)
+    - [def get_imarray()](#get-imarray)
+    - [def point_query()](#point-query)
+    - [def mean_values()](#mean-values)
+    - [def min_values()](#min-values)
+    - [def geo2pixel()](#geo2pixel)
+    - [def pixel2geo()](#pixel2geo)
+    - [def imarray_clip()](#imarray-clip)
+    - [def clip_roi()](#clip-roi)
   - [json](#json)
-    - [dict2json()](#dict2json)
+    - [def dict2json()](#dict2json)
   - [pcd](#pcd)
-    - [read_ply()](#read-ply)
+    - [def read_ply()](#read-ply)
   - [pix4d](#pix4d)
-    - [read_xyz()](#read-xyz)
-    - [read_pmat()](#read-pmat)
-    - [read_cicp()](#read-cicp)
-    - [read_ccp()](#read-ccp)
+    - [def read_xyz()](#read-xyz)
+    - [def read_pmat()](#read-pmat)
+    - [def read_cicp()](#read-cicp)
+    - [def read_ccp()](#read-ccp)
   - [plot](#plot)
-    - [draw_polygon_on_img()](#draw-polygon-on-img)
-    - [draw_polygon_on_imgs()](#draw-polygon-on-imgs)
+    - [def draw_polygon_on_img()](#draw-polygon-on-img)
+    - [def draw_polygon_on_imgs()](#draw-polygon-on-imgs)
   - [shp](#shp)
-    - [read_proj()](#read-proj)
-    - [read_shp2d()](#read-shp2d)
-    - [read_shp3d()](#read-shp3d)
+    - [def read_proj()](#read-proj)
+    - [def read_shp2d()](#read-shp2d)
+    - [def read_shp3d()](#read-shp3d)
 
 # Tutorial | 教程
 
@@ -39,8 +39,6 @@ To be continued.
 # References | 参考
 
 ## geotiff
-
-**Functions | 函数**
 
 * **def** get_header(*geotiff_path*)<a name='get-header'></a>
 
@@ -371,19 +369,13 @@ To be continued.
   ```
 ## json
 
-**Functions | 函数**
-
 * **def** dict2json(*given_dict, json_path*)<a name='dict2json'></a>
 
 ## pcd
 
-**Functions | 函数**
-
 * **def** read_ply(*file_path, unit='m'*)<a name='read-ply'></a>
 
 ## pix4d
-
-**Functions | 函数**
 
 * **def** read_xyz(*xyz_path*)<a name='read-xyz'></a>
 
@@ -395,15 +387,11 @@ To be continued.
 
 ## plot
 
-**Functions | 函数**
-
 * **def** draw_polygon_on_img(*param, img_name, img_coord, img_correct=None, title=None, file_name=None, show=False, color='red', alpha=0.5, dpi=72*)<a name='draw-polygon-on-img'></a>
 
 * **def** draw_polygon_on_imgs(*param, img_coord_dict, out_folder, coord_prefix, img_correct_dict=None, color='red', alpha=0.5, dpi=72*)<a name='draw-polygon-on-imgs'></a>
 
 ## shp
-
-**Functions | 函数**
 
 * **def** read_proj(*prj_path*)<a name='read-proj'></a>
 

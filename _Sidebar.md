@@ -11,9 +11,8 @@
 
 # Python API | 接口
 
-* [[easyric.calculation]]
+* [[easyric.calculate]]
 * [[easyric.caas_lite]]
 * [[easyric.external]]
 * [[easyric.io]]
 * [[easyric.objects]]
-* [[easyric.ui]]
