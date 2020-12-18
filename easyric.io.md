@@ -29,6 +29,8 @@ To be continued.
 
   a function to get the geotiff meta information.
 
+  > 一个用来获取geotiff的头部信息的函数
+
   ```python
   Parameters
   ----------
@@ -47,6 +49,8 @@ To be continued.
 
   a function to get geotiff image RGB matrix
 
+  > 一个用来获取geotiff影像RGB矩阵的函数
+
   ```python
   Parameters
   ----------
@@ -55,13 +59,16 @@ To be continued.
     e.g. = 'C:/path/to/geotiff.tif'
 
   geo_head: dict [optional]
-    # once the geo_head has been readed before, using this to specify the outputs of get_header() to avoid read it again. If giving None, it will using get_header to read again.
+    # once the geo_head has been readed before, using this to specify 
+    # the outputs of get_header() to avoid read it again. 
+    # If giving None, it will using get_header to read again.
     e.g.: header = get_header('C:/path/to/geotiff.tif')
 
   Returns
   -------
   data: np.ndarray
-    # the numpy matrix with shape of (height, width, dimention) to represents the RGB image data
+    # the numpy matrix with shape of (height, width, dimention) to 
+    # represents the RGB image data
     e.g.: >>> data.shape
           (10876, 4578, 3)
           >>> data[0,0,:]
@@ -70,7 +77,91 @@ To be continued.
 
 * **def** point_query(*geotiff, point_hv, geo_head=None*)
 
+  A function to get the point value of given point or points coordinate (in geo) or (in pixel when `type(geotiff)==np.ndarray adn type(geo_head)==None`)
+
+  > 一个用来获取给定点值的函数，坐标可以是地理坐标值，或者当geotiff类型为np.ndarray(给定了具体的图像矩阵)并且没有指定geo_head时，可以为像素坐标
+  
+  **Warning**: Current version the parameters and control are in the mess and will rebuild in the latest version.
+
+  > **警告**：目前的版本的参数和控制流极易引起混乱，在下个版本中会重构
+
+  ```python
+  Parameters
+  ----------
+  geotiff: str | np.ndarray
+    # the path of geotiff(dsm only) file
+    # or
+    # the ndarray of readed geotiff file (avoid read every time in for loops)
+
+  point_hv: tuple | np.ndarray | list
+    # can be following three types
+    # 1. one point tuple (not recommended)
+        :input:  (34.57, 45.62)
+        :return: float, value
+    # 2. 2d numpy array
+        :input:  np.asarray([[34.57, 45.62],[35.57, 46.62]])
+        :return: np.array, 1d
+    # 3. list of 2d numpy arrays
+        a = np.asarray([[34.57, 45.62],[35.57, 46.62]])
+        b = np.asarray([[36.57, 47.62],[38.57, 48.62]])
+        :input:  p_list = [a, b]
+        :return: list, contains np.1darray of each
+  
+  geo_head: str | np.ndarray
+    # the geotiff head of reading geotiff, default is None
+        if geotiff is string:  # give a geotiff path
+            geo_head = None -> read header from geotiff_path
+            geo_head = Given -> do nothing
+        if geotiff is ndarray: # give a geotiff image data directly
+            geo_head = None -> point_hv is pixel_coordinate
+            geo_head = Given -> use geo2pixel to convert point_hv from geo_coordinate to pixel_coordinate
+
+  Returns
+  -------
+  height_values: float | np.ndarray | list
+    # depends on the input variable :point_hv:
+  ```
+
 * **def** mean_values(*geotiff_path, polygon='all', geo_head=None*)
+
+  A function to calculate the mean value (e.g. mean height in DSM) within a given polygon
+
+  > 一个用来计算给定多边形内部平均值(如DSM的平均高度)的函数
+
+  **Warning**: Current version the parameters and control are in the mess and will rebuild in the latest version.
+
+  > **警告**：目前的版本的参数和控制流极易引起混乱，在下个版本中会重构
+
+  ```python
+  Parameters
+  ----------
+  geotiff_path: str
+    # the path string of target splitting geotiff file
+    e.g.: 'C:/path/to/geotiff.tif'
+
+  polygon: str | np.ndarray | list
+    # the given polygon to calculate the mean values
+    if is str and == 'all': 
+        # calculate the mean of full maps
+        return: float
+    if is np.ndarray:
+        # The ndarray should be the vertex of polygon
+        return float
+    if is list, and element is np.ndarray:
+        # the list that contains many polygons
+        return [float1, float2, ...]
+
+  geo_head: dict [optional]
+    # once the geo_head has been readed before, using this to specify 
+    # the outputs of get_header() to avoid read it again. 
+    # If giving None, it will using get_header to read again.
+    e.g.: header = get_header('C:/path/to/geotiff.tif')
+
+  Returns
+  -------
+  z_mean: float | list
+    # depends on the input type of parameter polygon
+  ```
 
 * **def** percentile_min(*data*)
 
