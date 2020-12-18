@@ -27,22 +27,46 @@ To be continued.
 
 * **def** get_header(*geotiff_path*)
 
-    a function to get the geotiff meta information.
+  a function to get the geotiff meta information.
 
-    ```python
-    Parameters
-    ----------
-    geotiff_path: str
-        the path string of target splitting geotiff file
+  ```python
+  Parameters
+  ----------
+  geotiff_path: str
+    # the path string of target splitting geotiff file
+    e.g.: 'C:/path/to/geotiff.tif'
 
-    Returns
-    -------
-    header: dict
-        a dictionary contains keys of geotiff meta data, including:
-        {'width': None, 'length': None, 'scale': None, 'tie_point': None, 'nodata': None, 'proj': None}
-    ```
+  Returns
+  -------
+  header: dict
+    # a dictionary contains keys of geotiff meta data. 
+    e.g.: {'width': None, 'length': None, 'scale': None, 'tie_point': None, 'nodata': None, 'proj': None}
+  ```
 
 * **def** get_imarray(*geotiff_path, geo_head=None*)
+
+  a function to get geotiff image RGB matrix
+
+  ```python
+  Parameters
+  ----------
+  geotiff_path: str
+    # the path string of target splitting geotiff file
+    e.g. = 'C:/path/to/geotiff.tif'
+
+  geo_head: dict [optional]
+    # once the geo_head has been readed before, using this to specify the outputs of get_header() to avoid read it again. If giving None, it will using get_header to read again.
+    e.g.: header = get_header('C:/path/to/geotiff.tif')
+
+  Returns
+  -------
+  data: np.ndarray
+    # the numpy matrix with shape of (height, width, dimention) to represents the RGB image data
+    e.g.: >>> data.shape
+          (10876, 4578, 3)
+          >>> data[0,0,:]
+          array([255, 255, 0])
+  ```
 
 * **def** point_query(*geotiff, point_hv, geo_head=None*)
 
