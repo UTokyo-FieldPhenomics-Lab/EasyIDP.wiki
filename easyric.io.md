@@ -1,31 +1,30 @@
 **Contents | 目录**
 
-- [Tutorial](#tutorial)
-- [References](#references)
+- [Tutorial | 教程](#tutorial--教程)
+- [References | 参考](#references--参考)
   - [geotiff](#geotiff)
-    - [Functions](#functions)
   - [json](#json)
-    - [Functions](#functions-1)
   - [pcd](#pcd)
-    - [Functions](#functions-2)
   - [pix4d](#pix4d)
-    - [Functions](#functions-3)
   - [plot](#plot)
-    - [Functions](#functions-4)
   - [shp](#shp)
-    - [Functions](#functions-5)
 
-# Tutorial
+# Tutorial | 教程
 
 To be continued.
 
-# References
+> 待续
+
+# References | 参考
 
 ## geotiff
 
-### Functions
+- [get_header()](#get-header)
+- [get_imarray()](#get-imarray)
 
-* **def** get_header(*geotiff_path*)
+**Functions | 函数**
+
+* **def** get_header(*geotiff_path*)<a name='get-header'></a>
 
   a function to get the geotiff meta information.
 
@@ -45,7 +44,7 @@ To be continued.
     e.g.: {'width': None, 'length': None, 'scale': None, 'tie_point': None, 'nodata': None, 'proj': None}
   ```
 
-* **def** get_imarray(*geotiff_path, geo_head=None*)
+* **def** get_imarray(*geotiff_path, geo_head=None*)<a name='get-imarray'></a>
 
   a function to get geotiff image RGB matrix
 
@@ -177,19 +176,19 @@ To be continued.
 
 ## json
 
-### Functions
+**Functions | 函数**
 
 * **def** dict2json(*given_dict, json_path*)
 
 ## pcd
 
-### Functions
+**Functions | 函数**
 
 * **def** read_ply(*file_path, unit='m'*)
 
 ## pix4d
 
-### Functions
+**Functions | 函数**
 
 * **def** read_xyz(*xyz_path*)
 
@@ -201,7 +200,7 @@ To be continued.
 
 ## plot
 
-### Functions
+**Functions | 函数**
 
 * **def** draw_polygon_on_img(*param, img_name, img_coord, img_correct=None, title=None, file_name=None, show=False, color='red', alpha=0.5, dpi=72*)
 
@@ -209,7 +208,7 @@ To be continued.
 
 ## shp
 
-### Functions
+**Functions | 函数**
 
 * **def** read_proj(*prj_path*)
 
