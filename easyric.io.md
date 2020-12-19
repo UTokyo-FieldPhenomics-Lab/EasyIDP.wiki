@@ -573,7 +573,123 @@ This part is from [EasyDCP](https://github.com/oceam/3Dphenotyping) project in o
 
 * **def** draw_polygon_on_img(*param, img_name, img_coord, img_correct=None, title=None, file_name=None, show=False, color='red', alpha=0.5, dpi=72*)<a name='draw-polygon-on-img'></a>
 
+  A function to draw the polygon on one raw image, the result image looks like:
+
+  > 一个在一张给定原始图上画多边形的函数，如下图所示
+
+  [[static/easyric.io/lotus_draw_img.png]]
+
+  ```python
+  Parameters
+  ----------
+  param: easyric.object.Pix4D
+    # this package defined pix4d object, 
+    #   it contains several parameters read before, 
+    #   including DOM, DSM, camera parameters, etc.
+    e.g.: >>> project_path = r"."
+          >>> project_name = "hasu_tanashi_20170525_Ins1RGB_30m"
+          >>> raw_img_folder=f"{project_path}/photos"
+          >>> param_folder = f"{project_path}/params"
+          >>> shp_file = r"roi/plots.shp"
+
+          >>> p4d = Pix4D(project_path=project_path,
+                          raw_img_path=raw_img_folder, 
+                          project_name=project_name,
+                          param_folder=param_folder)
+
+          >>> draw_polygon_on_img(param=p4d, ...)
+
+  img_name: str
+    # the image name of raw images, where drawing polygon
+    e.g.: 'DJI_0198.JPG'
+
+  img_coord: np.ndarray
+    # the polygon vertex coordinates, unit is pixel
+    e.g.: np.array[[h1, v1],
+                   [h2, v2],
+                   ...
+                   [hn, vn]]
+
+  img_correct: None | bool
+    # where correct the polygon coordinate by camera lens distortion, 
+    #   default is None, means no correction. 
+    #   Giving anything else will do correction, e.g. True
+
+  title: str
+    # the title displayed in the output image
+    e.g.: 'Reprojection lotus_DJI_0189 on [DJI_0198.JPG]'
+
+  file_name: None | str
+    # the output image file name and dir
+    #  if None, will not save to file
+    e.g.: 'C:/path/to/save/output.png'
+
+  show: bool
+    # where pop up a window to show the result 
+    #   (e.g. just for a quick check), 
+    #   default is False no popup window
+
+  color: str
+    # the python color string for polygon color, 
+    e.g.: color = 'green'
+
+  alpha: float
+    # the transpancy of polygon, ranges from 0-1
+
+  dpi: int
+    # the dpi of output image.
+
+  Returns
+  -------
+  None
+  ```
+
 * **def** draw_polygon_on_imgs(*param, img_coord_dict, out_folder, coord_prefix, img_correct_dict=None, color='red', alpha=0.5, dpi=72*)<a name='draw-polygon-on-imgs'></a>
+
+  An advanced wrapper of previous `draw_polygon_on_img`, and batch processing for a group of polygons.
+
+  > 一个对之前`draw_polygon_on_img`函数的高级封装，可以批处理规定的一组多边形
+
+  ```python
+  Parameters
+  ----------
+  param: easyric.object.Pix4D
+    # this package defined pix4d object, 
+    #   it contains several parameters read before, 
+    #   including DOM, DSM, camera parameters, etc.
+    #   check def draw_polygon_on_img() for more details
+
+  img_coord_dict: dict
+    # a dictionay contails polygon coordinates, 
+    #   the dict key is raw image file namw
+    e.g.: img_coord_dict = {
+              'DJI_0198.JPG': 
+              np.array[[h1, v1],
+                       [h2, v2],
+                       ...
+                       [hn, vn]]
+          }
+
+  out_folder: str
+    # the folder path to save those output images
+    e.g.: 'C:/path/to/save/images'
+
+  coord_prefix: str
+    # the prefix of image file to distinguish with other calculation
+    #   e.g.: coord_prefix = 'test'
+    #         the results for "DJI_0198.JPG" will get
+    #         test_DJI_0198.JPG.png
+
+  img_correct_dict: dict
+    # a dictionary to specify whether do image correction, the keys should be the image name
+
+  # other params please refer previous 
+  # def draw_polygon_on_img()
+
+  Returns
+  -------
+  None
+  ```
 
 ## shp
 
