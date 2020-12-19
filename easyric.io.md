@@ -437,11 +437,137 @@ This part is from [EasyDCP](https://github.com/oceam/3Dphenotyping) project in o
 
 * **def** read_xyz(*xyz_path*)<a name='read-xyz'></a>
 
+  read pix4d file `project_offset.xyz` in `params` folder
+
+  > 读取Pix4D里`params`文件夹内`project_offset.xyz`
+
+  ```python
+  Parameters
+  ----------
+  xyz_path: str
+    # the file path of project_offset.xyz file
+    e.g.: 'C:/path/to/project_offset.xyz'
+
+  Returns
+  -------
+  x, y, z: float
+  ```
+
+  project_offset.xyz:
+  ```
+  368043.000 3955495.000 98.000
+  ```
+
 * **def** read_pmat(*pmat_path*)<a name='read-pmat'></a>
+
+  read pix4d file `project_pmatrix.txt` in `params` folder, the file definition please refer to [Pix4D Manual](https://support.pix4d.com/hc/en-us/articles/202977149-What-does-the-Output-Params-Folder-contain#label12)
+
+  > 读取Pix4D里`params`文件夹内`project_pmatrix.txt`，请参考[Pix4D官方文档](https://support.pix4d.com/hc/en-us/articles/202977149-What-does-the-Output-Params-Folder-contain#label12)
+
+  ```python
+  Parameters
+  ----------
+  pmat_path: str
+    # the file path of project_pmatrix.txt file
+    e.g.: 'C:/path/to/project_pmatrix.txt'
+
+  Returns
+  -------
+  pmat_dict: dict
+    e.g.: {"DJI_0000.JPG": np.ndarray(3x4), 
+           ... ,
+           "DJI_9999.JPG": np.ndarray(3x4)}
+  ```
+
+  project_pmatrix.txt
+  ```
+  DJI_0151.JPG -3900.835465 -771.187573 -2254.301769 -25519.612614 -758.092843 3858.845405 -1762.488944 76182.279117 -0.008859 -0.012530 -0.999882 30.560776 
+  DJI_0152.JPG -3898.074819 -807.590940 -2246.315570 -26380.745003 -791.530925 3848.466171 -1770.465143 75646.224561 -0.010314 -0.014991 -0.999834 30.421601 
+  ...
+  DJI_0421.JPG -3896.789708 -874.314971 -2223.449429 -28743.247892 -869.620163 3835.221729 -1762.553533 94529.138524 -0.016085 -0.014467 -0.999766 29.361322 
+  ```
 
 * **def** read_cicp(*cicp_path*)<a name='read-cicp'></a>
 
+  Read `project_pix4d_calibrated_internal_camera_parameters.cam` file in `params` folder, please refer to [Pix4D Manual](https://support.pix4d.com/hc/en-us/articles/202977149-What-does-the-Output-Params-Folder-contain#label11)
+
+  > 读取Pix4D里`params`文件夹内`project_pix4d_calibrated_internal_camera_parameters.cam`，请参考[Pix4D官方文档](https://support.pix4d.com/hc/en-us/articles/202977149-What-does-the-Output-Params-Folder-contain#label11)
+
+  ```python
+  Parameters
+  ----------
+  cicp_path: str
+    # the file path of project_pix4d_calibrated_internal_camera_parameters.cam file
+    e.g.: 'C:/path/to/project_pix4d_calibrated_internal_camera_parameters.cam'
+
+  Returns
+  -------
+  cam_dict: dict
+    e.g.: cam_dict.keys() = ['F', 'Px', 'Py', 'K1', 'K2', 'K3', 'T1', 'T2']
+
+  ```
+
+  project_pix4d_calibrated_internal_camera_parameters.cam:
+  ```
+  Pix4D camera calibration file 0
+  #Focal Length mm assuming a sensor width of 17.49998592000000030566x13.12498944000000200560mm
+  F 15.00522620622411729130
+  #Principal Point mm
+  Px 8.72818104606089661957
+  Py 6.53456239409499151094
+  #Symmetrical Lens Distortion Coeffs
+  K1 0.01472372304916744548
+  K2 -0.00375272264438717123
+  K3 0.00058221616164439523
+  #Tangential Lens Distortion Coeffs
+  T1 0.00129959611975805447
+  T2 0.00269733572188506814
+  ```
+
 * **def** read_ccp(*ccp_path*)<a name='read-ccp'></a>
+
+  Read `project_calibrated_camera_parameters.txt` file in `params` folder, please refer to [Pix4D Manual](https://support.pix4d.com/hc/en-us/articles/202977149-What-does-the-Output-Params-Folder-contain#label2)
+
+  > 读取Pix4D里`params`文件夹内`project_calibrated_camera_parameters.txt`，请参考[Pix4D官方文档](https://support.pix4d.com/hc/en-us/articles/202977149-What-does-the-Output-Params-Folder-contain#label2)
+
+  ```python
+  Parameters
+  ----------
+  ccp_path: str
+    # the file path of project_calibrated_camera_parameters.txt file
+    e.g.: 'C:/path/to/project_calibrated_camera_parameters.txt'
+
+  Returns
+  -------
+  img_configs: dict
+    e.g.: img_configs['DJI_0151.JPG']['w', 'h', 'cam_matrix', 'rad_distort', 'tan_distort', 'cam_pos', 'cam_rot']
+
+  ```
+  
+  project_calibrated_camera_parameters.txt:
+
+  ```
+  fileName imageWidth imageHeight 
+  camera matrix K [3x3]
+  radial distortion [3x1]
+  tangential distortion [2x1]
+  camera position t [3x1]
+  camera rotation R [3x3]
+  camera model m = K [R|-Rt] X
+
+  DJI_0151.JPG 4608 3456
+  3951.09359941020647966070 0 2298.25660684009335454903
+  0 3951.09359941020647966070 1720.64501363837189273909
+  0 0 1
+  0.01472372304916744548 -0.00375272264438717123 0.00058221616164439523
+  0.00129959611975805447 0.00269733572188506814
+  -22.40854796605943377585 -10.03643947271011072075 30.88868772761996339682
+  -0.98212693242670467964 -0.18789477982389701793 0.01105623430649763615
+  -0.18801119241312452823 0.98210923259865912094 -0.01064174665494032647
+  -0.00885890114551365557 -0.01253024179344220355 -0.99988224952295856607
+
+  DJI_0152.JPG ...
+  ```
 
 ## plot
 
