@@ -14,6 +14,8 @@
     - [def imarray_clip()](#imarray-clip)
     - [def clip_roi()](#clip-roi)
   - [json](#json)
+    - [class MyEncoder()](#myencoder)
+      - [def default()](#default)
     - [def dict2json()](#dict2json)
   - [pcd](#pcd)
     - [def read_ply()](#read-ply)
@@ -369,7 +371,39 @@ To be continued.
   ```
 ## json
 
+* **class** MyEncoder(json.JSONEncoder)<a name='myencoder'></a>
+
+  A class inhert from `json.JSONEncoder` to save numpy type to json type, used for `dict2json()` function. Please refer to: https://stackoverflow.com/questions/27050108/convert-numpy-type-to-python for more detail
+
+  > 一个继承了`json.JSONEncoder`把numpy格式转换为json格式的类，用于`dict2json`函数，更多细节请参考https://stackoverflow.com/questions/27050108/convert-numpy-type-to-python
+
+  * **def** default(*self, obj*)<a name='default'></a>
+  
+    Inhert from `json.JSONEncoder.default()` to adjust numpy type
+
+    > 从`json.JSONEncoder.default()`里继承，用来处理numpy类型
+
 * **def** dict2json(*given_dict, json_path*)<a name='dict2json'></a>
+
+  A function to transform python `dict` type to json file.
+
+  > 一个把python的字典类型转换为json文件的函数
+
+  ```python
+  Parameters
+  ----------
+  given_json: dict
+    # the dict to save to json
+    e.g.: given_dict = {'a':1, 'b':2}
+
+  json_path: str
+    # the json path and file name
+    e.g.: 'C:/path/to/json/file.json'
+
+  Returns
+  -------
+  None
+  ``` 
 
 ## pcd
 
