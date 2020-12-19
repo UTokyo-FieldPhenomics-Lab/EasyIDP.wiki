@@ -326,7 +326,7 @@ array([[ 35.73473289, 139.54053488],
 
 The shp file only provides 2D coordinates, while 3D geography coordinates is needed for further calculation. The DSM can provides the height value. And the 3D coordinates can be obtained by combining shp and DSM file together. For more details about this, please refer to [[package usage]] and [[easyric.io#read-shp3d]]
 
-> shp文件仅仅能提供二维坐标，但是三维的地理空间坐标在后续的计算中也是很有用的。而DSM恰好可以提供高度值，因此整合两个文件到一起获取三维坐标是可行的。更相信的信息，可以参考[[package usage]]和[[easyric.io#read-shp3d]]。
+> shp文件仅仅能提供二维坐标，但是三维的地理空间坐标在后续的计算中也是很有用的。而DSM恰好可以提供高度值，因此整合两个文件到一起获取三维坐标是可行的。更详细的信息，可以参考[[package usage]]和[[easyric.io#read-shp3d]]。
 
 ```python
 >>> from easyric.objects import Pix4D

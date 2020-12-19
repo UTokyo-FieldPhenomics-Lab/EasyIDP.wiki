@@ -695,6 +695,127 @@ This part is from [EasyDCP](https://github.com/oceam/3Dphenotyping) project in o
 
 * **def** read_proj(*prj_path*)<a name='read-proj'></a>
 
+  A function to obtain the geography projection coordinate of `*.shp` file (recorded in `*.prj` file).
+
+  > 一个读取`*.shp`文件对应的地理投影坐标的函数(记录在`*.prj`文件里)
+
+  ```python
+  Parameters
+  ----------
+  prj_path: str
+    # the file path of *.prj file with shp.
+    e.g.: 'C:/path/to/shp/plot.prj'
+
+  Returns
+  -------
+  proj: pyproj.CRS
+    # the python projection coordinate class from pyproj package
+  ```
+
 * **def** read_shp2d(*shp_path, shp_proj=None, geotiff_proj=None, name_field=None, encoding='utf-8'*)<a name='read-shp2d'></a>
 
+  A function to read 2D coordinate data in shp file directly.
+
+  > 一个可以把shp文件直接读成2D坐标数据的函数
+
+  ```python
+  Parameters
+  ----------
+  shp_path: str
+    # the file path of *.shp file.
+    e.g.: 'C:/path/to/shp/plot.shp'
+
+  shp_proj: None | pyproj.CRS
+    # the projection coordinate of shp file if you can specify. 
+    #   default is None, the package will automatically 
+    #   identy the CRS from .prj file
+    e.g.: shp_proj=pyproj.CRS.from_epsg(4326)
+
+  geotiff_proj: None | pyproj.CRS
+    # the projection coordinate of DOM or DSM file if you can specify
+    #   default is None, the package will automatically 
+    #   identy the CRS from DOM or DSM meta data
+    e.g.: shp_proj=pyproj.CRS.from_epsg(4326)
+
+  name_field: None | int | str
+    # which column of shp data using as the key of output dict
+    #   the default is the first column
+    #   users can specify the column string or column order to change
+
+  encoding: str
+    # for Asian user, given specific file encoding once 
+    #   it gives out messy codes
+    e.g.: encoding='gbk'
+
+  Returns
+  -------
+  shp_dict: dict
+    # the dictionary contains the data from shp file, the key is the index column mentioned in `name_field` parameter.
+    e.g.: >>> shp_dict.keys()
+          dict_keys(['N1W1', 'N1W2', 'N1W3', ... , 'S4E5', 'S4E6', 'S4E7'])
+          >>> plot['N1W2']
+          array([[ 35.73473289, 139.54053488],
+                 [ 35.73473691, 139.54055632],
+                 [ 35.73471937, 139.54056118],
+                 [ 35.73471541, 139.54053963],
+                 [ 35.73473289, 139.54053488]])
+  ```
+
 * **def** read_shp3d(*shp_path, dsm_path, get_z_by='mean', shp_proj=None, geotiff_proj=None, geo_head=None*)<a name='read-shp3d'></a>
+
+  A function to read 3D coordinate data in shp file with height obtaining from DSM. This will updated in the future version for better API control
+
+  > 一个可以把shp文件配合DSM的高度，读成3D坐标数据的函数，这个在之后会更新API以便更好的调用
+
+  ```python
+  Parameters
+  ----------
+  shp_path: str
+    # the file path of *.shp file.
+    e.g.: 'C:/path/to/shp/plot.shp'
+
+  dsm_path: str
+    # the file path of dsm map.
+    e.g.: 'C:/path/to/dsm.tif'
+
+  get_z_by: str in ['all', 'mean', 'local']
+    # the method to get height value of current polygon
+    #   "all":  using the mean value of whole DSM as 
+    #           the same z-value for all polygons
+    #           -> this will get a 2D plane of ROI
+    #   "mean": using the mean value of current polygon covered part.
+    #   "local":using the z value of where boundary points located, 
+    #           each point will get different z-values
+    #           -> this will get a 3D curved mesh of ROI
+  
+  shp_proj: None | pyproj.CRS
+    # the projection coordinate of shp file if you can specify. 
+    #   default is None, the package will automatically 
+    #   identy the CRS from .prj file
+    e.g.: shp_proj=pyproj.CRS.from_epsg(4326)
+
+  geotiff_proj: None | pyproj.CRS
+    # the projection coordinate of DOM or DSM file if you can specify
+    #   default is None, the package will automatically 
+    #   identy the CRS from DOM or DSM meta data
+    e.g.: shp_proj=pyproj.CRS.from_epsg(4326)
+
+  geo_head: dict [optional]
+    # once the geo_head has been readed before, using this to specify 
+    # the outputs of get_header() to avoid read it again. 
+    # If giving None, it will using get_header to read again.
+    e.g.: header = get_header('C:/path/to/geotiff.tif')
+
+  Returns
+  -------
+  shp_dict: dict
+    # the dictionary contains the data from shp file, the key is the index column mentioned in `name_field` parameter.
+    e.g.: >>> shp_dict.keys()
+          dict_keys(['N1W1', 'N1W2', 'N1W3', ... , 'S4E5', 'S4E6', 'S4E7'])
+          >>> plot['N1W2']
+          array([[ 368020.2974959 , 3955511.61264302, 97.56272272],
+                 [ 368022.24288365, 3955512.02973983, 97.56272272],
+                 [ 368022.65361232, 3955510.07798313, 97.56272272],
+                 [ 368020.69867274, 3955509.66725421, 97.56272272],
+                 [ 368020.2974959 , 3955511.61264302, 97.56272272]]
+  ```
