@@ -407,7 +407,31 @@ To be continued.
 
 ## pcd
 
+This part is from [EasyDCP](https://github.com/oceam/3Dphenotyping) project in our lab, will be integrated fully in this package in the future
+
+> 这个部分源于我们实验室的另一个项目[EasyDCP](https://github.com/oceam/3Dphenotyping)，未来也会全部整合到这个项目里
+
 * **def** read_ply(*file_path, unit='m'*)<a name='read-ply'></a>
+
+  A function to read point cloud `*.ply` file
+
+  > 一个用来读取点云`*.ply`文件的函数
+
+  ```python
+  Parameters
+  ----------
+  file_path: str
+    # the file path of *.ply file
+    e.g.: 'C:/path/to/ply/file.ply'
+
+  unit: str in ['m', 'dm', 'cm', 'mm', 'km'] 
+    # the unit of ply points, then the point clouds will be transfered to unit m
+
+  Returns
+  -------
+  pcd: open3d.geometry.PointCloud
+    # the point cloud data of Open3D library
+  ```
 
 ## pix4d
 
