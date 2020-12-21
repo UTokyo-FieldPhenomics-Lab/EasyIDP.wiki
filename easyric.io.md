@@ -53,13 +53,13 @@ To be continued.
   ----------
   geotiff_path: str
     # the path string of target splitting geotiff file
-    e.g.: 'C:/path/to/geotiff.tif'
+    e.g. 'C:/path/to/geotiff.tif'
 
   Returns
   -------
   header: dict
     # a dictionary contains keys of geotiff meta data. 
-    e.g.: {'width': None, 'length': None, 'scale': None, 'tie_point': None, 'nodata': None, 'proj': None}
+    e.g. {'width': None, 'length': None, 'scale': None, 'tie_point': None, 'nodata': None, 'proj': None}
   ```
 
 * **def** get_imarray(*geotiff_path, geo_head=None*)<a name='get-imarray'></a>
@@ -74,22 +74,21 @@ To be continued.
   geotiff_path: str
     # the path string of target splitting geotiff file
     e.g. = 'C:/path/to/geotiff.tif'
-
   geo_head: dict [optional]
     # once the geo_head has been readed before, using this to specify 
     # the outputs of get_header() to avoid read it again. 
     # If giving None, it will using get_header to read again.
-    e.g.: header = get_header('C:/path/to/geotiff.tif')
+    e.g. header = get_header('C:/path/to/geotiff.tif')
 
   Returns
   -------
   data: np.ndarray
     # the numpy matrix with shape of (height, width, dimention) to 
     # represents the RGB image data
-    e.g.: >>> data.shape
-          (10876, 4578, 3)
-          >>> data[0,0,:]
-          array([255, 255, 0])
+    e.g. >>> data.shape
+         (10876, 4578, 3)
+         >>> data[0,0,:]
+         array([255, 255, 0])
   ```
 
 * **def** point_query(*geotiff, point_hv, geo_head=None*<a name='point-query'></a>
@@ -109,7 +108,6 @@ To be continued.
     # the path of geotiff(dsm only) file
     # or
     # the ndarray of readed geotiff file (avoid read every time in for loops)
-
   point_hv: tuple | np.ndarray | list
     # can be following three types
     # 1. one point tuple (not recommended)
@@ -123,7 +121,6 @@ To be continued.
         b = np.asarray([[36.57, 47.62],[38.57, 48.62]])
         :input:  p_list = [a, b]
         :return: list, contains np.1darray of each
-  
   geo_head: str | np.ndarray
     # the geotiff head of reading geotiff, default is None
         if geotiff is string:  # give a geotiff path
@@ -154,8 +151,7 @@ To be continued.
   ----------
   geotiff_path: str
     # the path string of target splitting geotiff file
-    e.g.: 'C:/path/to/geotiff.tif'
-
+    e.g. 'C:/path/to/geotiff.tif'
   polygon: str | np.ndarray | list
     # the given polygon to calculate the mean values
     if is str and == 'all': 
@@ -167,12 +163,11 @@ To be continued.
     if is list, and element is np.ndarray:
         # the list that contains many polygons
         return [float1, float2, ...]
-
   geo_head: dict [optional]
     # once the geo_head has been readed before, using this to specify 
     # the outputs of get_header() to avoid read it again. 
     # If giving None, it will using get_header to read again.
-    e.g.: header = get_header('C:/path/to/geotiff.tif')
+    e.g. header = get_header('C:/path/to/geotiff.tif')
 
   Returns
   -------
@@ -191,8 +186,7 @@ To be continued.
   ----------
   geotiff_path: str
     # the path string of target splitting geotiff file
-    e.g.: 'C:/path/to/geotiff.tif'
-
+    e.g. 'C:/path/to/geotiff.tif'
   polygon: str | np.ndarray | list
     # the given polygon to calculate the mean values
     if is str and == 'all': 
@@ -204,12 +198,11 @@ To be continued.
     if is list, and element is np.ndarray:
         # the list that contains many polygons
         return [float1, float2, ...]
-
   geo_head: dict [optional]
     # once the geo_head has been readed before, using this to specify 
     # the outputs of get_header() to avoid read it again. 
     # If giving None, it will using get_header to read again.
-    e.g.: header = get_header('C:/path/to/geotiff.tif')
+    e.g. header = get_header('C:/path/to/geotiff.tif')
 
   Returns
   -------
@@ -219,19 +212,19 @@ To be continued.
 
 * **def** geo2pixel(*points_hv, geo_head*)<a name='geo2pixel'></a>
 
-  Convert 3D geo coordinate to geotiff pixel coordinate (horizontal, vertical)
+  Convert 3D geo coordinate to geotiff pixel coordinate (horizontal, vertical), please also check [[easyric.caas_lite#geo2pixel]]
 
-  > 把地理空间的三维坐标转换为地图影像上面的2D像素坐标(水平像素，垂直像素)
+  > 把地理空间的三维坐标转换为地图影像上面的2D像素坐标(水平像素，垂直像素)，另外也可以参见[[easyric.caas_lite#geo2pixel]]
 
   ```python
   Parameters
   ----------
   points_hv: np.array
     # numpy nx3 array, [x, y, z] points or nx2 array [x, y]
-    e.g.: np.array[[x1, y1, z1],
-                   [x2, y2, z2],
-                   ...
-                   [xn, yn, zn]]
+    e.g. np.array[[x1, y1, z1],
+                  [x2, y2, z2],
+                  ...
+                  [xn, yn, zn]]
   geo_head: dict
     # the geotiff head dictionary from io.geotiff.get_header() function
 
@@ -245,10 +238,10 @@ To be continued.
     #       the third columns is 3 or 4 bands (RGB, alpha),
     #       the x and y is reversed compared with gis coordinates.
     #       This function has already do this reverse, so that you can use the output directly.
-    e.g.: np.array[[h1, v1],
-                   [h2, v2],
-                   ...
-                   [hn, vn]]
+    e.g. np.array[[h1, v1],
+                  [h2, v2],
+                  ...
+                  [hn, vn]]
 
   Examples
   --------
@@ -264,20 +257,19 @@ To be continued.
 
 * **def** pixel2geo(*points_hv, geo_head*)<a name='pixel2geo'></a>
 
-  convert geotiff pixel coordinate (horizontal, vertical) to 3D geo coordinate (x, y, z), please refer [[easyric.io#geo2pixel]] for more detailed explanation of parameters
+  convert geotiff pixel coordinate (horizontal, vertical) to 3D geo coordinate (x, y, z), please refer [[easyric.io#geo2pixel]] for more detailed explanation of parameters, and also check [[easyric.caas_lite#pixel2geo]]
 
-  > 把地图影像上面的像素坐标(水平，垂直)转换为三维地理空间坐标(x, y, z)，请参考[[easyric.io#geo2pixel]]来获取更多参数的信息
+  > 把地图影像上面的像素坐标(水平，垂直)转换为三维地理空间坐标(x, y, z)，请参考[[easyric.io#geo2pixel]]来获取更多参数的信息，同类函数也存在于[[easyric.caas_lite#pixel2geo]]
 
   ```python
   Parameters
   ----------
   points_hv: np.ndarray
     # numpy nx2 array, [horizontal, vertical] points
-    e.g.: np.array[[h1, v1],
-                   [h2, v2],
-                   ...
-                   [hn, vn]]
-  
+    e.g. np.array[[h1, v1],
+                  [h2, v2],
+                  ...
+                  [hn, vn]]
   geo_head: dict
     # the geotiff head dictionary from io.geotiff.get_header() function
 
@@ -285,10 +277,10 @@ To be continued.
   -------
   gis_geo: np.ndarray
     # The ndarray 3D geo position of these points
-    e.g.: np.array[[x1, y1, z1],
-                   [x2, y2, z2],
-                   ...
-                   [xn, yn, zn]]
+    e.g. np.array[[x1, y1, z1],
+                  [x2, y2, z2],
+                  ...
+                  [xn, yn, zn]]
   ```
 
 * **def** imarray_clip(*imarray, polygon_hv*)<a name='imarray-clip'></a>
@@ -306,14 +298,13 @@ To be continued.
   ----------
   imarray: np.ndarray
     # the image data to be clipped
-    e.g.: img_data = get_imarray('C:/path/to/geotiff.tif')
-
+    e.g. img_data = get_imarray('C:/path/to/geotiff.tif')
   polygon: np.ndarray
     # pixel position of boundary point, (horizontal, vertical) which reverted the imarray axis 0 to 1
-    e.g.: np.array[[h1, v1],
-                   [h2, v2],
-                   ...
-                   [hn, vn]]
+    e.g. np.array[[h1, v1],
+                  [h2, v2],
+                  ...
+                  [hn, vn]]
 
   Returns
   -------
@@ -322,7 +313,7 @@ To be continued.
   
   roi_offset: np.ndarray
     # the offset (left top corner) of clipped sectors in original maps
-    e.g.: np.array([h_offset, v_offset])
+    e.g. np.array([h_offset, v_offset])
   ```
 
 * **def** clip_roi(*roi_polygon_hv, geotiff, is_geo=False, geo_head=None*)<a name='clip-roi'></a>
@@ -340,21 +331,18 @@ To be continued.
   ----------
   roi_polygon_hv: np.ndarray | list
     # please do not use "for loops" outside to iterate a list of polygon, for example:
-    e.g.: >>> polygon_list= [poly1, poly2, ...]
-          # the not properate usage:
-          >>> for poly in polgon_list:
-          >>> ... clip_roi(poly, dsm_path, ...)
-          # the recommended usage:
-          >>> clip_roi(polygon_list, dsm_path, ...)
-  
+    e.g. >>> polygon_list= [poly1, poly2, ...]
+         # the not properate usage:
+         >>> for poly in polgon_list:
+         >>> ... clip_roi(poly, dsm_path, ...)
+         # the recommended usage:
+         >>> clip_roi(polygon_list, dsm_path, ...)
   geotiff: str | np.ndarray
     # string of geotiff file path or read geotiff image data
-
   is_geo: bool [optional]
     # the unit of polygon numpy
     #   False = 2D pixel coordinate of DOM/DSM
     #   True  = 3D Geo coordinate
-
   geo_head: dict [optional]
     # the geotiff head dictionary from io.geotiff.get_header() function
 
@@ -363,7 +351,6 @@ To be continued.
   imarrays: list
     # the list contains imarray of imarry_clip
     e.g. [imarray1, imarray2, ...]
-  
   offsets: list
     # the list contains offset of imarry_clip
     e.g. [offset1, offset2, ...]
@@ -394,11 +381,10 @@ To be continued.
   ----------
   given_json: dict
     # the dict to save to json
-    e.g.: given_dict = {'a':1, 'b':2}
-
+    e.g. given_dict = {'a':1, 'b':2}
   json_path: str
     # the json path and file name
-    e.g.: 'C:/path/to/json/file.json'
+    e.g. 'C:/path/to/json/file.json'
 
   Returns
   -------
@@ -422,8 +408,7 @@ This part is from [EasyDCP](https://github.com/oceam/3Dphenotyping) project in o
   ----------
   file_path: str
     # the file path of *.ply file
-    e.g.: 'C:/path/to/ply/file.ply'
-
+    e.g. 'C:/path/to/ply/file.ply'
   unit: str in ['m', 'dm', 'cm', 'mm', 'km'] 
     # the unit of ply points, then the point clouds will be transfered to unit m
 
@@ -446,7 +431,7 @@ This part is from [EasyDCP](https://github.com/oceam/3Dphenotyping) project in o
   ----------
   xyz_path: str
     # the file path of project_offset.xyz file
-    e.g.: 'C:/path/to/project_offset.xyz'
+    e.g. 'C:/path/to/project_offset.xyz'
 
   Returns
   -------
@@ -469,14 +454,14 @@ This part is from [EasyDCP](https://github.com/oceam/3Dphenotyping) project in o
   ----------
   pmat_path: str
     # the file path of project_pmatrix.txt file
-    e.g.: 'C:/path/to/project_pmatrix.txt'
+    e.g. 'C:/path/to/project_pmatrix.txt'
 
   Returns
   -------
   pmat_dict: dict
-    e.g.: {"DJI_0000.JPG": np.ndarray(3x4), 
-           ... ,
-           "DJI_9999.JPG": np.ndarray(3x4)}
+    e.g. {"DJI_0000.JPG": np.ndarray(3x4), 
+          ... ,
+          "DJI_9999.JPG": np.ndarray(3x4)}
   ```
 
   project_pmatrix.txt
@@ -498,12 +483,12 @@ This part is from [EasyDCP](https://github.com/oceam/3Dphenotyping) project in o
   ----------
   cicp_path: str
     # the file path of project_pix4d_calibrated_internal_camera_parameters.cam file
-    e.g.: 'C:/path/to/project_pix4d_calibrated_internal_camera_parameters.cam'
+    e.g. 'C:/path/to/project_pix4d_calibrated_internal_camera_parameters.cam'
 
   Returns
   -------
   cam_dict: dict
-    e.g.: cam_dict.keys() = ['F', 'Px', 'Py', 'K1', 'K2', 'K3', 'T1', 'T2']
+    e.g. cam_dict.keys() = ['F', 'Px', 'Py', 'K1', 'K2', 'K3', 'T1', 'T2']
 
   ```
 
@@ -535,12 +520,12 @@ This part is from [EasyDCP](https://github.com/oceam/3Dphenotyping) project in o
   ----------
   ccp_path: str
     # the file path of project_calibrated_camera_parameters.txt file
-    e.g.: 'C:/path/to/project_calibrated_camera_parameters.txt'
+    e.g. 'C:/path/to/project_calibrated_camera_parameters.txt'
 
   Returns
   -------
   img_configs: dict
-    e.g.: img_configs['DJI_0151.JPG']['w', 'h', 'cam_matrix', 'rad_distort', 'tan_distort', 'cam_pos', 'cam_rot']
+    e.g. img_configs['DJI_0151.JPG']['w', 'h', 'cam_matrix', 'rad_distort', 'tan_distort', 'cam_pos', 'cam_rot']
 
   ```
   
@@ -586,7 +571,7 @@ This part is from [EasyDCP](https://github.com/oceam/3Dphenotyping) project in o
     # this package defined pix4d object, 
     #   it contains several parameters read before, 
     #   including DOM, DSM, camera parameters, etc.
-    e.g.: >>> project_path = r"."
+    e.g. >>> project_path = r"."
           >>> project_name = "hasu_tanashi_20170525_Ins1RGB_30m"
           >>> raw_img_folder=f"{project_path}/photos"
           >>> param_folder = f"{project_path}/params"
@@ -598,44 +583,35 @@ This part is from [EasyDCP](https://github.com/oceam/3Dphenotyping) project in o
                           param_folder=param_folder)
 
           >>> draw_polygon_on_img(param=p4d, ...)
-
   img_name: str
     # the image name of raw images, where drawing polygon
-    e.g.: 'DJI_0198.JPG'
-
+    e.g. 'DJI_0198.JPG'
   img_coord: np.ndarray
     # the polygon vertex coordinates, unit is pixel
-    e.g.: np.array[[h1, v1],
-                   [h2, v2],
-                   ...
-                   [hn, vn]]
-
+    e.g. np.array[[h1, v1],
+                  [h2, v2],
+                  ...
+                  [hn, vn]]
   img_correct: None | bool
     # where correct the polygon coordinate by camera lens distortion, 
     #   default is None, means no correction. 
     #   Giving anything else will do correction, e.g. True
-
   title: str
     # the title displayed in the output image
-    e.g.: 'Reprojection lotus_DJI_0189 on [DJI_0198.JPG]'
-
+    e.g. 'Reprojection lotus_DJI_0189 on [DJI_0198.JPG]'
   file_name: None | str
     # the output image file name and dir
     #  if None, will not save to file
-    e.g.: 'C:/path/to/save/output.png'
-
+    e.g. 'C:/path/to/save/output.png'
   show: bool
     # where pop up a window to show the result 
     #   (e.g. just for a quick check), 
     #   default is False no popup window
-
   color: str
     # the python color string for polygon color, 
-    e.g.: color = 'green'
-
+    e.g. color = 'green'
   alpha: float
     # the transpancy of polygon, ranges from 0-1
-
   dpi: int
     # the dpi of output image.
 
@@ -658,28 +634,23 @@ This part is from [EasyDCP](https://github.com/oceam/3Dphenotyping) project in o
     #   it contains several parameters read before, 
     #   including DOM, DSM, camera parameters, etc.
     #   check def draw_polygon_on_img() for more details
-
   img_coord_dict: dict
     # a dictionay contails polygon coordinates, 
     #   the dict key is raw image file namw
-    e.g.: img_coord_dict = {
+    e.g. img_coord_dict = {
               'DJI_0198.JPG': 
               np.array[[h1, v1],
                        [h2, v2],
                        ...
-                       [hn, vn]]
-          }
-
+                       [hn, vn]]}
   out_folder: str
     # the folder path to save those output images
-    e.g.: 'C:/path/to/save/images'
-
+    e.g. 'C:/path/to/save/images'
   coord_prefix: str
     # the prefix of image file to distinguish with other calculation
-    #   e.g.: coord_prefix = 'test'
-    #         the results for "DJI_0198.JPG" will get
-    #         test_DJI_0198.JPG.png
-
+    #   e.g. coord_prefix = 'test'
+    #        the results for "DJI_0198.JPG" will get
+    #        test_DJI_0198.JPG.png
   img_correct_dict: dict
     # a dictionary to specify whether do image correction, the keys should be the image name
 
@@ -704,7 +675,7 @@ This part is from [EasyDCP](https://github.com/oceam/3Dphenotyping) project in o
   ----------
   prj_path: str
     # the file path of *.prj file with shp.
-    e.g.: 'C:/path/to/shp/plot.prj'
+    e.g. 'C:/path/to/shp/plot.prj'
 
   Returns
   -------
@@ -723,42 +694,38 @@ This part is from [EasyDCP](https://github.com/oceam/3Dphenotyping) project in o
   ----------
   shp_path: str
     # the file path of *.shp file.
-    e.g.: 'C:/path/to/shp/plot.shp'
-
+    e.g. 'C:/path/to/shp/plot.shp'
   shp_proj: None | pyproj.CRS
     # the projection coordinate of shp file if you can specify. 
     #   default is None, the package will automatically 
     #   identy the CRS from .prj file
-    e.g.: shp_proj=pyproj.CRS.from_epsg(4326)
-
+    e.g. shp_proj=pyproj.CRS.from_epsg(4326)
   geotiff_proj: None | pyproj.CRS
     # the projection coordinate of DOM or DSM file if you can specify
     #   default is None, the package will automatically 
     #   identy the CRS from DOM or DSM meta data
-    e.g.: shp_proj=pyproj.CRS.from_epsg(4326)
-
+    e.g. shp_proj=pyproj.CRS.from_epsg(4326)
   name_field: None | int | str
     # which column of shp data using as the key of output dict
     #   the default is the first column
     #   users can specify the column string or column order to change
-
   encoding: str
     # for Asian user, given specific file encoding once 
     #   it gives out messy codes
-    e.g.: encoding='gbk'
+    e.g. encoding='gbk'
 
   Returns
   -------
   shp_dict: dict
     # the dictionary contains the data from shp file, the key is the index column mentioned in `name_field` parameter.
-    e.g.: >>> shp_dict.keys()
-          dict_keys(['N1W1', 'N1W2', 'N1W3', ... , 'S4E5', 'S4E6', 'S4E7'])
-          >>> plot['N1W2']
-          array([[ 35.73473289, 139.54053488],
-                 [ 35.73473691, 139.54055632],
-                 [ 35.73471937, 139.54056118],
-                 [ 35.73471541, 139.54053963],
-                 [ 35.73473289, 139.54053488]])
+    e.g. >>> shp_dict.keys()
+         dict_keys(['N1W1', 'N1W2', 'N1W3', ... , 'S4E5', 'S4E6', 'S4E7'])
+         >>> plot['N1W2']
+         array([[ 35.73473289, 139.54053488],
+                [ 35.73473691, 139.54055632],
+                [ 35.73471937, 139.54056118],
+                [ 35.73471541, 139.54053963],
+                [ 35.73473289, 139.54053488]])
   ```
 
 * **def** read_shp3d(*shp_path, dsm_path, get_z_by='mean', shp_proj=None, geotiff_proj=None, geo_head=None*)<a name='read-shp3d'></a>
@@ -772,12 +739,10 @@ This part is from [EasyDCP](https://github.com/oceam/3Dphenotyping) project in o
   ----------
   shp_path: str
     # the file path of *.shp file.
-    e.g.: 'C:/path/to/shp/plot.shp'
-
+    e.g. 'C:/path/to/shp/plot.shp'
   dsm_path: str
     # the file path of dsm map.
-    e.g.: 'C:/path/to/dsm.tif'
-
+    e.g. 'C:/path/to/dsm.tif'
   get_z_by: str in ['all', 'mean', 'local']
     # the method to get height value of current polygon
     #   "all":  using the mean value of whole DSM as 
@@ -787,35 +752,32 @@ This part is from [EasyDCP](https://github.com/oceam/3Dphenotyping) project in o
     #   "local":using the z value of where boundary points located, 
     #           each point will get different z-values
     #           -> this will get a 3D curved mesh of ROI
-  
   shp_proj: None | pyproj.CRS
     # the projection coordinate of shp file if you can specify. 
     #   default is None, the package will automatically 
     #   identy the CRS from .prj file
-    e.g.: shp_proj=pyproj.CRS.from_epsg(4326)
-
+    e.g. shp_proj=pyproj.CRS.from_epsg(4326)
   geotiff_proj: None | pyproj.CRS
     # the projection coordinate of DOM or DSM file if you can specify
     #   default is None, the package will automatically 
     #   identy the CRS from DOM or DSM meta data
-    e.g.: shp_proj=pyproj.CRS.from_epsg(4326)
-
+    e.g. shp_proj=pyproj.CRS.from_epsg(4326)
   geo_head: dict [optional]
     # once the geo_head has been readed before, using this to specify 
     # the outputs of get_header() to avoid read it again. 
     # If giving None, it will using get_header to read again.
-    e.g.: header = get_header('C:/path/to/geotiff.tif')
+    e.g. header = get_header('C:/path/to/geotiff.tif')
 
   Returns
   -------
   shp_dict: dict
     # the dictionary contains the data from shp file, the key is the index column mentioned in `name_field` parameter.
-    e.g.: >>> shp_dict.keys()
-          dict_keys(['N1W1', 'N1W2', 'N1W3', ... , 'S4E5', 'S4E6', 'S4E7'])
-          >>> plot['N1W2']
-          array([[ 368020.2974959 , 3955511.61264302, 97.56272272],
-                 [ 368022.24288365, 3955512.02973983, 97.56272272],
-                 [ 368022.65361232, 3955510.07798313, 97.56272272],
-                 [ 368020.69867274, 3955509.66725421, 97.56272272],
-                 [ 368020.2974959 , 3955511.61264302, 97.56272272]]
+    e.g. >>> shp_dict.keys()
+         dict_keys(['N1W1', 'N1W2', 'N1W3', ... , 'S4E5', 'S4E6', 'S4E7'])
+         >>> plot['N1W2']
+         array([[ 368020.2974959 , 3955511.61264302, 97.56272272],
+                [ 368022.24288365, 3955512.02973983, 97.56272272],
+                [ 368022.65361232, 3955510.07798313, 97.56272272],
+                [ 368020.69867274, 3955509.66725421, 97.56272272],
+                [ 368020.2974959 , 3955511.61264302, 97.56272272]]
   ```
