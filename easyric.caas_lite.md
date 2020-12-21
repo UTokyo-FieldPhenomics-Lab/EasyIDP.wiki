@@ -589,23 +589,23 @@ For the integrity of kernel, several functions were duplicated and has some smal
     The single `LabelMe.json` file has the following structure:
     ```json
     {
-        "version": "4.5.6",  # the Labelme.exe version, optional
+        "version": "4.5.6",
         "flags": {},
         "imagePath": "xxxx.tiff",
         "imageHeight": 1000,
         "imageWidth": 1000,
         "imageData": null,
-        "shapes": [{!}, {!}, {!}]
+        "shapes": [{ }, { }, { }]
     }
     ```
 
-    for each `{!}` items in `"shapes"`:
-    ```json
+    for each `{ }` items in `"shapes"`:
+    ```javascript
     {
         "label": "field",
         "group_id": null,
         "shape_type": "polygon",
         "flags": {},
-        "points": [[x1, y1], [x2, y2], [x3, y3]]  # with or without the first point
+        "points": [[x1, y1], [x2, y2], [x3, y3], ...]
     }
     ```
