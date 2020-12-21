@@ -47,9 +47,9 @@ C:\Users\xxx> cd C:\path\to\source\code
 C:\path\to\source\code> pip install -r requirements.txt
 ```
 
-For users in China mainland where has slow internet connection to PyPi, can use Tsinghua source to accelerate:
+For users in China where has slow internet connection to PyPi, can use Tsinghua source to accelerate:
 
->   位于中国大陆区域的用户，可以用清华源来进行提高下载速度：
+>   位于中国的用户，可以用清华源来进行提高下载速度：
 
 ```bash
 c:\path\to\source\code> pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
@@ -109,7 +109,7 @@ Install packages like Option 1:
 ```bash
 (venv) C:\path\to\source\code> pip install -r requirements.txt
 
-# for China mainland user:
+# for Chinese user:
 (venv) C:\path\to\source\code> pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 ```
 
@@ -183,12 +183,12 @@ Script to install required packages
 (EasyIDP) C:\User\xxx> pip install -r requirements.txt
 ```
 
-For users in China mainland, please search how to using Tsinghua Conda source, or refer to this [link](https://www.jianshu.com/p/7e663bb0d904)
+For users in China, please search how to using Tsinghua Conda source, or refer to this [link](https://www.jianshu.com/p/7e663bb0d904)
 
->   对于位于中国大陆的用户, 请自行百度如何修改Conda为清华源，或参考这个[链接](https://www.jianshu.com/p/7e663bb0d904)
+>   对于位于中国的用户, 请自行百度如何修改Conda为清华源，或参考这个[链接](https://www.jianshu.com/p/7e663bb0d904)
 
 ```bash
-# for China mainland user
+# for Chinese user
 (EasyIDP) C:\path\to\source\code> pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 ```
 
