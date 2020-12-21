@@ -171,16 +171,18 @@ This part contains the several self-defined objects, these objects help reaching
     
 * **class** Image<a name='Image'></a>
 
-  A wrapper for single raw image
+  * **def** \_\_init\_\_(*self, name, path, w, h, pmat, cam_matrix, rad_distort, tan_distort, cam_pos, cam_rot*)
 
-  > 一个单张图片信息管理的封装
-  
-  ```python
-  >>> p4d.img[0].name
-  'DJI_0172.JPG'
-  >>> p4d.img[0].pmat
-  pmat_ndarray
-  >>> p4d.img[0].w
-  >>> p4d.img[1].path
-  ```
+    A wrapper for single raw image
+
+    > 一个单张图片信息管理的封装
+    
+    ```python
+    >>> p4d.img[0].name
+    'DJI_0172.JPG'
+    >>> p4d.img[0].pmat
+    pmat_ndarray
+    >>> p4d.img[0].w
+    >>> p4d.img[1].path
+    ```
     
