@@ -32,6 +32,10 @@ This module is a specify version of easyric package made for the goetiff process
 
 > 这个模块是中国农科院“视田”(视田-农田信息采集系统)的地图处理内核的EasyRIC特供版，在开发这个产品的过程中，也暴露了目前版本的可拓展性的限制，因此随后决定对整个包进行底层重构。
 
+For the integrity of kernel, several functions were duplicated and has some small modifications from `easyric` packages, and will be integrated in the future release.
+
+> 为了内核的完整性，对一些原来`easyric`包里面的函数进行了复制或细微的修改，这些修改也会整合到后续版本中。
+
 # References | 参考
 
 * **class** TiffSpliter<a name='TiffSpliter'></a>
@@ -510,22 +514,22 @@ This module is a specify version of easyric package made for the goetiff process
     Parameters
     ----------
     grid_df: pandas.DataFrame
-        The shp file clipped by grids result, the output of self.shp_dict_clip_grids()
-        with columns of [dict_key, grid_name, polygon_list]
+        # The shp file clipped by grids result, the output of self.shp_dict_clip_grids()
+        # with columns of [dict_key, grid_name, polygon_list]
     field_df: pandas.DataFrame
-        the shp file field data, the output of self.get_shp_fields()
+        # the shp file field data, the output of self.get_shp_fields()
     align_field: str
-        the column key of shp_field, for example:
-            Shp fields: {'ID': 0, 'MASSIFID': 1, 'CROPTYPE': 2, 'CROPDATE': 3, ...}
-        which is the same data of "dict_key",
-            which produced by self.read_shp(..., name_field= "ID" | 0)
+        # the column key of shp_field, for example:
+            # Shp fields: {'ID': 0, 'MASSIFID': 1, 'CROPTYPE': 2, 'CROPDATE': 3, ...}
+        # which is the same data of "dict_key",
+            # which produced by self.read_shp(..., name_field= "ID" | 0)
     tag_field: str
-        the column key of shp_field, for exampe, previous CROPTYPE key
+        # the column key of shp_field, for exampe, previous CROPTYPE key
         
     Returns
     -------
     grid_tagged: pandas.DataFrame object
-        The 4 column dataframe shows in this function introduction, sorted by "grid_name"
+        # The 4 column dataframe shows in this function introduction, sorted by "grid_name"
         +------------------+----------+---------------------+-------+
         |     grid_name    | dict_key |    polygon_list     |  tag  |
         |------------------|----------|---------------------|-------|
