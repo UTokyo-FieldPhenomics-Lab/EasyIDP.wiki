@@ -115,7 +115,7 @@ The json file could be downloaded <a href="https://github.com/HowcanoeWang/EasyI
 
 Currently, the reading function hasn't been implemented into `easyric` package, it will be supported later in `easyidp` version, but users can using the following codes to read json file into python:
 
-> 目前json数据的读取还没有整合到当前的`easyric`包里面，之后重构的`easyidp`版本会囊括，目前用户可以使用下面的代码来读取近python：
+> 目前json数据的读取还没有整合到当前的`easyric`包里面，之后重构的`easyidp`版本会囊括，目前用户可以使用下面的代码来读取进python：
 
 ```python
 import json
@@ -224,7 +224,7 @@ array([[ 7.8769803 , -6.11762094, -0.56869698],
 
 Compared with previous TXT method, the DXF file can be loaded directly by CloudCompare and other 3D softwares, **however**, currently there is a bug exists with CloudCompare, which is unable to produce a standard `*.dxf` file that python can read, we have reported this to the developer: https://github.com/CloudCompare/CloudCompare/issues/1373, this function will be provided later.
 
-> 和上面的TXT方法比起来，大部分的3D软件都支持直接打开DXF文件，**但是**目前CloudCompare生成的`*.dxf`文件有一个错误，无法生成标准的DXF文件，我们已经将他提交给官方https://github.com/CloudCompare/CloudCompare/issues/1373，待官方修复后，后续会支持这一方式。
+> 和上面的TXT方法比起来，大部分的3D软件都支持直接打开DXF文件，**但是**目前CloudCompare生成的`*.dxf`文件有一个错误，无法生成标准的DXF文件，我们已经将他提交给官方https://github.com/CloudCompare/CloudCompare/issues/1373 ，待官方修复后，后续会支持这一方式。
 
 [[static/data-preparation/cc_mark_dxf.gif]]
 
