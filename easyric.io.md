@@ -1,7 +1,7 @@
 **Contents | 目录**
 
 <!-- no toc -->
-- [Tutorial | 教程](#tutorial--教程)
+- [Description | 说明](#tutorial--教程)
 - [References | 参考](#references--参考)
   - [geotiff](#geotiff)
     - [def get_header()](#get-header)
@@ -32,11 +32,11 @@
     - [def read_shp2d()](#read-shp2d)
     - [def read_shp3d()](#read-shp3d)
 
-# Tutorial | 教程
+# Description | 说明
 
 Current is just a simple temporary document for the deprecated package `easyric`, the rebuild version `easyridp` is on the way. For the example codes to use this package, please check [[package usage]]
 
-> 目前该文档只是被弃用的包`easyric`的一个临时简易文档，重构的`easyidp`包正在开发中。关于使用这个包的一些示例代码，请参考[[package usage]](包使用方法)
+> 目前该文档只是被弃用的包`easyric`的一个临时简易文档，重构的`easyidp`包正在开发中。关于使用这个包的一些示例代码，请参考[[package usage]] (包使用方法)
 
 # References | 参考
 
@@ -100,7 +100,7 @@ Current is just a simple temporary document for the deprecated package `easyric`
 
   > 一个用来获取给定点值的函数，坐标可以是地理坐标值，或者当geotiff类型为np.ndarray(给定了具体的图像矩阵)并且没有指定geo_head时，可以为像素坐标
   
-  **Warning**: Current version the parameters and control are in the mess and will rebuild in the latest version.
+  **Warning**: Current version the parameters and control are in the mess and will be rebuilt in the latest version.
 
   > **警告**：目前的版本的参数和控制流极易引起混乱，在下个版本中会重构
 

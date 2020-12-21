@@ -86,7 +86,7 @@ The source code of LaTeX paper (论文的​LaTeX​源代码): https://github.c
 * [[Using Source Codes]] (直接使用源码)
 
 
-# Tutorial | 教程
+# Description | 说明
 
 * [[Data Preparation]] (数据准备)
   
@@ -94,7 +94,7 @@ The source code of LaTeX paper (论文的​LaTeX​源代码): https://github.c
 
 # Python API | 接口
 
-The latest version of `easyidp` is under rebuild, and most of the APIs of `easyric` will be deprecated in this version (but won't be removed).
+The latest version of `easyidp` is under rebuild, and most of the APIs of `easyric` will be deprecated (but won't be removed).
 
 >   最新版`easyidp`正在进行底层重构，目前大部分的`easyric`接口都会被弃用(但不会被移除)
 

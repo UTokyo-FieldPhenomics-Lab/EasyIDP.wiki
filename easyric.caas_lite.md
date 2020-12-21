@@ -1,7 +1,7 @@
 **Contents | 目录**
 
 <!-- no toc -->
-- [Tutorial | 教程](#tutorial--教程)
+- [Description | 说明](#tutorial--教程)
 - [References | 参考](#references--参考)
   - [class TiffSpliter()](#TiffSpliter)
     - [def \_\_init\_\_()](#--init--)
@@ -26,7 +26,7 @@
     - [def dict2json()](#dict2json)
     - [def save_jsons()](#save-jsons)
 
-# Tutorial | 教程
+# Description | 说明
 
 This module is a specify version of easyric package made for the goetiff processing kernel of Chinese Academy of Agriculture, the product of "FarmWatch". When doing this project, the robustness limitation of current package was exposed, then decided to rebuild the full packages.
 

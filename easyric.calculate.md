@@ -1,7 +1,7 @@
 **Contents | 目录**
 
 <!-- no toc -->
-- [Tutorial | 教程](#tutorial--教程)
+- [Description | 说明](#tutorial--教程)
 - [References | 参考](#references--参考)
   - [geo2raw](#geo2raw)
     - [def external_internal_calc()](#external-internal-calc)
@@ -16,7 +16,7 @@
     - [def get_another_photo_pixel()](#get-another-photo-pixel)
     - [def get_others_photo_pixels()](#get-others-photo-pixels)
 
-# Tutorial | 教程
+# Description | 说明
 
 Current is just a simple temporary document for the deprecated package `easyric`, the rebuild version `easyridp` is on the way. For the example codes to use this package, please check [[package usage]]
 

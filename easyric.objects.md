@@ -1,7 +1,7 @@
 **Contents | 目录**
 
 <!-- no toc -->
-- [Tutorial | 教程](#tutorial--教程)
+- [Description | 说明](#tutorial--教程)
 - [References | 参考](#references--参考)
   - [class Pix4D()](#Pix4D)
     - [def \_\_init\_\_()](#--init--)
@@ -21,7 +21,7 @@
   - [class ImageSet()](#ImageSet)
   - [class Image()](#Image)
 
-# Tutorial | 教程
+# Description | 说明
 
 To be continued.
 
@@ -30,14 +30,6 @@ To be continued.
 # References | 参考
 
 * **class** Pix4D<a name='Pix4D'></a>
-  
-  ```python
-  Parameters
-  ----------
-  Returns
-  -------
-  
-  ```
   
   * **def** \_\_init\_\_(*self, project_path, raw_img_path, project_name=None,
 *)<a name='--init--'></a>

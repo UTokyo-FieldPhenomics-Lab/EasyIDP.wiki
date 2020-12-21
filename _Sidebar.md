@@ -4,7 +4,7 @@
 * [[Installing from PyPi]] (从PyPi安装)
 * [[Using Source Codes]] (直接使用源码)
 
-# Tutorial | 教程
+# Description | 说明
 
 * [[Data Preparation]] (数据准备)
 * [[Package Usage]] (包使用方法)
