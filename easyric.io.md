@@ -46,7 +46,9 @@ Current is just a simple temporary document for the deprecated package `easyric`
 
   a function to get the geotiff meta information.
 
-  > 一个用来获取geotiff的头部信息的函数
+  > 一个用来获取geotiff的头部信息的函数  
+  > geotiffからメタ情報を取得する関数
+
 
   ```python
   Parameters
@@ -66,7 +68,8 @@ Current is just a simple temporary document for the deprecated package `easyric`
 
   a function to get geotiff image RGB matrix
 
-  > 一个用来获取geotiff影像RGB矩阵的函数
+  > 一个用来获取geotiff影像RGB矩阵的函数  
+  > geotiffからRGB行列情報を取得する関数
 
   ```python
   Parameters
