@@ -586,10 +586,8 @@ For the integrity of kernel, several functions were duplicated and has some smal
                } 
     ```
 
-    LabelMe.json:
-    ```
-    The single json file has the following structure:
-
+    The single `LabelMe.json` file has the following structure:
+    ```json
     {
         "version": "4.5.6",  # the Labelme.exe version, optional
         "flags": {},
@@ -597,14 +595,17 @@ For the integrity of kernel, several functions were duplicated and has some smal
         "imageHeight": 1000,
         "imageWidth": 1000,
         "imageData": null,
-        "shapes": [{ }, { }, { }]
-    }               |    |    |
-        for each {} items in shapes:
-            {
-                "label": "field",
-                "group_id": null,
-                "shape_type": "polygon",
-                "flags": {},
-                "points": [[x1, y1], [x2, y2], [x3, y3]]  # with or without the first point
-            }
+        "shapes": [{!}, {!}, {!}]
+    }
+    ```
+
+    for each `{!}` items in `"shapes"`:
+    ```json
+    {
+        "label": "field",
+        "group_id": null,
+        "shape_type": "polygon",
+        "flags": {},
+        "points": [[x1, y1], [x2, y2], [x3, y3]]  # with or without the first point
+    }
     ```

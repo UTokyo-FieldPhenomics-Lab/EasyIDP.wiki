@@ -34,9 +34,9 @@
 
 # Tutorial | 教程
 
-To be continued.
+Current is just a simple temporary document for the deprecated package `easyric`, the rebuild version `easyridp` is on the way. For the example codes to use this package, please check [[package usage]]
 
-> 待续
+> 目前该文档只是被弃用的包`easyric`的一个临时简易文档，重构的`easyidp`包正在开发中。关于使用这个包的一些示例代码，请参考[[package usage]](包使用方法)
 
 # References | 参考
 
