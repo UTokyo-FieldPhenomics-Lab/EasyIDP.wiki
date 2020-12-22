@@ -191,4 +191,3 @@ For users in China, please search how to using Tsinghua Conda source, or refer t
 # for Chinese user
 (EasyIDP) C:\path\to\source\code> pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 ```
-
