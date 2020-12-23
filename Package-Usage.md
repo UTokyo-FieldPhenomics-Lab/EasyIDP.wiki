@@ -98,12 +98,27 @@ Then need to initialization the pix4d object
 [io][geotiff][GeoCorrd] Comprehense [* 34737 geo_ascii_params (29s) b'WGS84 / UTM zone 54N|WGS 84|'] to geotiff coordinate tag [WGS84 / UTM zone 54N]
 ```
 
-Then read ROI shp data:
+Then read pure ROI 2D data from shp file:
 
-> 然后读入ROI的shp数据：
+> 然后从shp文件里读取纯粹的2维数据
 
 ```python
 >>> import pyproj
+>>> plot2d = p4d.read_shp2d(shp_path=shp_file, shp_proj=pyproj.CRS.from_epsg(4326))
+[io][shp][fields] Shp fields: {'plot_id': 0}
+>>> plot2d['N1E1']
+array([[ 368020.2974959 , 3955511.61264302],
+       [ 368022.24288365, 3955512.02973983],
+       [ 368022.65361232, 3955510.07798313],
+       [ 368020.69867274, 3955509.66725421],
+       [ 368020.2974959 , 3955511.61264302]])
+```
+
+Or you can read ROI 3D data from shp and dsm (for height):
+
+> 或者你也可以结合shp文件和dsm文件，读入3维ROI的数据：
+
+```python
 >>> plots = p4d.read_shp3d(shp_path=shp_file, get_z_by='all', shp_proj=pyproj.CRS.from_epsg(4326))
 [io][shp][fields] Shp fields: {'plot_id': 0}
 >>> plots['N1E1']
@@ -117,6 +132,7 @@ array([[ 368020.2974959 , 3955511.61264302,      97.56272272],
 **Parameter Notes | 参数备注**
 
 `get_z_by`: 
+
 * 'all': the mean value of full dsm height
   > 使用整张地形图DSM的平均值
 * 'local': the height value of each boundary point
@@ -150,9 +166,198 @@ array([[ 368020.2974959 , 3955511.61264302,      97.56272272],
 
 ### 1.2.1 Clipper | 切块工具
 
-**Clip by polygon | 多边形法**
+In this part, you will learn how to using this tool to clip GIS maps to small sectors in two different way: the **polygon clipper** and **grid clipper**
 
-**Clip by grids | 网格法**
+> 在这部分里面，你将学习到如何使用这个工具里的两种方法去把地图裁剪成小块，分别为**多边形裁剪法**和**网格裁剪法**
+
+**Polygon | 多边形法**
+
+We start from a single polygon in demo shp file
+
+> 我们从示例shp文件里面的某个多边形开始
+
+```python
+>>> plot2d['N1E1']
+array([[ 368020.2974959 , 3955511.61264302],
+       [ 368022.24288365, 3955512.02973983],
+       [ 368022.65361232, 3955510.07798313],
+       [ 368020.69867274, 3955509.66725421],
+       [ 368020.2974959 , 3955511.61264302]])
+```
+
+It is a geo coordinates, though our packages can clip polygon with geo coordinate directly via `easyric.io.geotiff.clip_roi()`[[easyric.io#clip-roi]], let's start to know how it works behind this function.
+
+> 他是一个地理坐标，虽然我们的包可以直接使用`easyric.io.geotiff.clip_roi()`[[easyric.io#clip-roi]]函数，按照地理坐标去切地图，但是先让我们学习这个函数背后是如何工作的。
+
+First, we need to convert the geo coordinate to pixel coordinate by `easyric.io.geotiff.geo2pixel()`[[easyric.io#geo2pixel]]:
+
+> 首先，我们需要使用`easyric.io.geotiff.geo2pixel()`[[easyric.io#geo2pixel]]这个函数，把地理坐标转换为地图的像素坐标：
+
+```python
+>>> pix2d = geotiff.geo2pixel(points_hv=plot2d['N1E1'], geo_head=p4d.dom_header)
+>>> pix2d
+array([[ 779,  902],
+       [1043,  846],
+       [1099, 1110],
+       [ 834, 1166],
+       [ 779,  902]])
+```
+
+Then, read the dom as a image matrix by [[easyric.io#get-imarray]]:
+
+> 然后把地图读为图像矩阵[[easyric.io#get-imarray]]：
+
+```python
+>>> mat_dom = geotiff.get_imarray(p4d.dom_file, geo_head=p4d.dom_header)
+>>> mat_dom.shape
+(5752, 5490, 4)
+```
+
+The relationship between DOM image matrix and pixel coordinate polygon is as follows:
+
+> 地图的图像矩阵和多边形的像素坐标的关系如下图所示
+
+```python
+>>> plt.imshow(mat_dom.astype(np.uint8))
+>>> plt.plot(*pix2d.T, 'r--')
+>>> plt.show()
+```
+
+[[static/package-usage/clipper_polygon_lotus_map.png]]
+
+Then, the `easyric.io.geotiff.imarray_clip()`[[easyric.io#imarray-clip]]function can be used to clip image matrix of DOM.
+
+> 然后，`easyric.io.geotiff.imarray_clip()`[[easyric.io#imarray-clip]]这个函数被用来切已经转换为图像矩阵的DOM地图
+
+```python
+>>> pix2d_out, pix2d_offset = geotiff.imarray_clip(imarray=mat_dom, polygon_hv=pix2d)
+>>> pix2d_offset
+array([779, 846])
+>>> plt.imshow(pix2d_out.astype(np.uint8))
+>>> plt.show()
+```
+
+[[static/package-usage/clipper_polygon_lotus_sector.png]]
+
+Please note, previous clipped sector, the upper left corner represent pixel coordinates `pix2d_offset=(779, 848)` in the DOM maps
+
+> 需要注意，上图切出来小块的左上角，对应上面算出来的偏移量`pix2d_offset=(779, 848)`
+
+As mentioned above, all previous steps can be integrated into an advanced wrapper `easyric.io.geotiff.clip_roi()`[[easyric.io#clip-roi]], you can use the geo coordinate directly.
+
+> 就像上面提到的，之前所有的步骤被封装到了一个高级的函数里`easyric.io.geotiff.clip_roi()`[[easyric.io#clip-roi]]，可以直接使用地理坐标去切
+
+```python
+>>> pix2d_out_geo, pix2d_offset_geo = geotiff.clip_roi(roi_polygon_hv=plot2d['N1E1'],
+...                                                    geotiff=p4d.dom_file, 
+...                                                    is_geo=True, 
+...                                                    geo_head=p4d.dom_header)
+>>> pix2d_offset_geo
+[array([779, 846])]
+```
+
+Please note, the output results are contained in a python list `[]`, which means compared with `geotiff.imarray_clip`, the `goetiff.clip_roi` supports import multiple polygons into it and batch processing all of them, e.g. `roi_polygon_hv=[poly1, poly2, poly3, ...]` and you will obtain a batch result `sector=[sector1, sector2, sector3, ...]` and `offset = [off1, off2, off3, ...]`
+
+> 请注意，相比于之前的`geotiff.imarray_clip`函数，这个`goetiff.clip_roi`出来的结果被放置到了python的一个list`[]`里面了，意味着这个函数支持批量输入一堆多边形，然后导出一堆对应的结果，如输入维 `roi_polygon_hv=[poly1, poly2, poly3, ...]`可以获得以下批处理输出：`sector=[sector1, sector2, sector3, ...]`与`offset = [off1, off2, off3, ...]`
+
+Furthermore, there is a more advanced wrapper to support batch processing whole shp file directly:
+
+> 更进一步，有一个更更高级的封装，可以直接批量处理一整个shp文件：
+
+```python
+>>> out_dict = geo2tiff.shp_clip_geotiff(shp_path=shp_file,
+...                                      geotiff_path=p4d.dom_file,
+...                                      out_folder='out/geo_clip', 
+...                                      shp_proj=pyproj.CRS.from_epsg(4326),
+...                                      refresh_folder=True)
+[io][geotiff][GeoCorrd] Comprehense [* 34737 geo_ascii_params (29s) b'WGS84 / UTM zone 54N|WGS 84|'] to geotiff coordinate tag [WGS84 / UTM zone 54N]
+[io][shp][fields] Shp fields: {'plot_id': 0}
+[io][geotiff][GeoCorrd] Comprehense [* 34737 geo_ascii_params (29s) b'WGS84 / UTM zone 54N|WGS 84|'] to geotiff coordinate tag [WGS84 / UTM zone 54N]
+[io][json] Save Json file -> C:\...\out\geo_clip\offsets_dom.json
+```
+
+[[static/package-usage/clipper_polygon_lotus_batch.png]]
+
+The `out_dict` has the following structure
+
+> `out_dict`的结果，有如下的结构
+
+```javascript
+out_dict=
+{
+    'id1':{
+        'offset': ...
+        'imarray': ...
+    },
+    'id2': ...,
+    ...
+}
+```
+
+So you can access via:
+
+> 所以你可以通过下面的方式来访问：
+
+```python
+>>> out_dict['N1E1']['offset']
+array([779, 846])
+>>> out_dict['N1E1']['imarray']
+array([[[ 84,  71,  60,   0],
+        [ 85,  72,  61,   0],
+        [ 84,  71,  60,   0],
+        ...,
+        [104, 116,  68,   0],
+        [100, 113,  64,   0],
+        [ 97, 110,  61,   0]],
+
+       [[ 84,  71,  60,   0],
+        [ 84,  71,  60,   0],
+        [ 85,  72,  61,   0],
+        ...,
+        [105, 118,  69,   0],
+        [101, 114,  65,   0],
+        [ 97, 110,  60,   0]],
+
+       [[ 84,  71,  60,   0],
+        [ 84,  71,  60,   0],
+        [ 84,  72,  61,   0],
+        ...,
+        [108, 120,  71,   0],
+        [106, 119,  70,   0],
+        [ 98, 111,  62,   0]],
+
+       ...,
+
+       [[190, 187, 181,   0],
+        [194, 189, 183,   0],
+        [196, 191, 185,   0],
+        ...,
+        [ 97,  98, 110,   0],
+        [ 97,  98, 111,   0],
+        [ 97,  98, 111,   0]],
+
+       [[193, 189, 182,   0],
+        [196, 191, 185,   0],
+        [198, 194, 187,   0],
+        ...,
+        [ 98,  99, 111,   0],
+        [ 97,  98, 111,   0],
+        [ 96,  98, 110,   0]],
+
+       [[195, 192, 185,   0],
+        [197, 193, 187,   0],
+        [199, 194, 188,   0],
+        ...,
+        [ 98,  99, 111,   0],
+        [ 98,  99, 111,   0],
+        [ 97,  99, 111,   0]]], dtype=uint8)
+```
+
+Apologize, for the polygon clipper, it temporary not support export to geotiff file, but the grid clipper supports, they will be integrated in the future version.
+
+> 很抱歉，目前的多边形裁剪暂时还不支持导出geotiff文件，但是下面的网格裁剪支持，他们将在下一个版本中合并
+
+**Grids | 网格法**
 
 ### 1.2.2 Transformer | 转换工具
 
