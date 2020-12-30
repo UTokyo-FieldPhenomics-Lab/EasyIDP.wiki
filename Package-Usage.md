@@ -710,7 +710,78 @@ Assume you have read the instructions to know how to mark a polygon on point clo
 
 ### 1.3.1 Clipper | 切块工具
 
+Current version has not implemented point cloud operations, but another package `EasyPCP` developed by our lab can (now renamed to `EasyDCP` in latest release) be used temporary to do this work if urgent, remember to install several dependencies if you use this function (will be deprecated and implement to an advanced API in the future ):
+
+> 目前的版本还没有整合点云操作，但是我们实验室的另一个包`EasyPCP`(最新版已改名为`EasyDCP`)可以被用来暂时性的解决这个紧急需求，但是记得需要按照下面的依赖包(未来会被弃用并整合到更高级的接口里)：
+
+```
+scipy>=1.3.1
+open3d==0.10.0.0
+plyfile==0.7
+scikit-learn>=0.21.3
+send2Trash==1.5.0
+pyshp==2.1.0
+```
+
+And activate this point cloud processing function by:
+
+> 然后用下面的方法激活点云编辑函数
+
+```python
+>>> import easypcp as pcp
+```
+
+And read point cloud *ply file:
+
+> 然后读取点云ply文件
+
+```python
+>>> p4d.ply_file
+'C:/OneDrive/Program/GitHub/EasyIDP.wiki/static/data/lotus_170525/lotus_170525_group1_densified_point_cloud.ply'
+>>> pcd = pcp.read_ply(p4d.ply_file)
+>>> pcd.points
+std::vector<Eigen::Vector3d> with 6235713 elements.
+```
+
+Then make 3D polygon boundary and clip point clouds
+
+> 然后制作3D多边形边界并切割点云
+
+```python
+# make boundary
+>>> n1w1_bound = plots['N1E1'] - p4d.offset.np
+>>> n1w1_bound
+array([[-22.7025041 ,  16.61264302,  -0.35701447],
+       [-20.75711635,  17.02973983,  -0.35701447],
+       [-20.34638768,  15.07798313,  -0.35701447],
+       [-22.30132726,  14.66725421,  -0.35701447],
+       [-22.7025041 ,  16.61264302,  -0.35701447]])
+
+# clip points
+>>> n1w1_bound_pcp = pcp.pcd_tools.build_cut_boundary(n1w1_bound, (-100, 100))
+>>> n1w1_clipped = n1w1_bound_pcp.crop_point_cloud(pcd)
+
+>>> n1w1_clipped.points
+std::vector<Eigen::Vector3d> with 15568 elements.
+```
+
+And can use `Open3D` packages to check or save clipped point cloud
+
+> 然后可以用`Open3D`包来检查或者保存切割的点云
+
+```python
+>>> import open3d as o3d
+>>> o3d.io.write_point_cloud('out/n1w1.ply', n1w1_clipped)
+>>> o3d.visualization.draw_geometries([n1w1_clipped])
+```
+
+[[static/package-usage/pcd_clip_view.png]]
+
 ### 1.3.2 Transformer | 转换工具
+
+The transformation of pcd 3D polygon is same to [[Package-Usage#122-transformer--转换工具]]
+
+> 点云的3D多边形变换和[[Package-Usage#122-transformer--转换工具]]完全一致
 
 ## 1.4 Raw images transform | 原始图转换
 
