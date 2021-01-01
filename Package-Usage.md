@@ -785,6 +785,77 @@ The transformation of pcd 3D polygon is same to [[Package-Usage#122-transformer-
 
 ## 1.4 Raw images transform | 原始图转换
 
+Here is a simple example to show how to convert one polygon on raw image to another raw images
+
+> 一个简单的例子来展示如何把一张原始图上的多边形转换对另外的原始图上
+
+```python
+>>> origin = 'DJI_0198.JPG'
+>>> targets = ['DJI_0199.JPG', 'DJI_0200.JPG', 'DJI_0201.JPG']
+
+>>> original_bound = img_dict_demo[origin].astype(int)
+>>> original_bound
+array([[2992, 2339],
+       [2735, 2362],
+       [2711, 2105],
+       [2968, 2082],
+       [2992, 2339]])
+```
+
+Here is the given polygon coordinates in image `DJI_0198.JPG`, and want to project this to another image `DJI_0201.JPG`.
+
+> 首先在`DJI_0198.JPG`上给定一个多边形，然后想把这个多边形投影到另一张原始图上`DJI_0201.JPG`.
+
+```python
+>>> xu2, yu2 = raw2raw.get_another_photo_pixel(p4d, 
+>>>                                            from_img_name=origin, 
+>>>                                            to_img_name=targets[-1], 
+>>>                                            xu=original_bound[:,0],
+>>>                                            yu=original_bound[:,1])
+
+>>> poly = np.concatenate([xu2[:,None], yu2[:,None]], axis=1)
+>>> poly
+array([[3801.90865595, 2717.08287794],
+       [3554.0827761 , 2737.15634389],
+       [3535.35981582, 2486.50306292],
+       [3783.29476082, 2466.90955   ],
+       [3801.90865595, 2717.08287794]])
+```
+
+This is the new polygon coordinates in another raw images. And a code to display this results
+
+> 算出来的就是另一张原始图上的新多边形坐标，然后下面是展示结果的代码
+
+```python
+from skimage.io import imread
+import matplotlib.patches as pts
+from matplotlib.collections import PatchCollection
+
+fig = plt.figure()
+
+ax = fig.add_subplot(1,2,1)
+ax.imshow(imread(p4d.img[origin].path))
+ax.set_title(origin)
+polygon = pts.Polygon(original_bound, True)
+p = PatchCollection([polygon], alpha=0.6, facecolors='red')
+ax.add_collection(p)
+ax.set_axis_off()
+
+ax = fig.add_subplot(1,2,2)
+ax.imshow(imread(p4d.img[targets[-1]].path))
+ax.set_title(targets[-1])
+polygon = pts.Polygon(poly, True)
+p = PatchCollection([polygon], alpha=0.6, facecolors='red')
+ax.add_collection(p)
+ax.set_axis_off()
+
+plt.tight_layout()
+plt.savefig('out/raw2raw.png')
+plt.show()
+```
+
+[[static/package-usage/raw2raw.png]]
+
 # 2. Advanced Usage | 进阶应用
 
 Some codes in paper
