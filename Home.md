@@ -7,9 +7,9 @@
 </p>
 
 # EasyIDP | 中间数据处理助手
-EasyIDP (Easy Intermediate Data Processor), A tool to build a bridge from structure from motion (SfM)  outputs, including point cloud data(PCD), orthomosaic (digital ortho maps, DOM), digital surface model(DSM), to plant phenotyping inputs. Currently, Pix4D projects are supported and Agisoft or other open source software adaptation is on the way.
+EasyIDP (Easy Intermediate Data Processor), A tool to build a bridge from structure from motion (SfM)  outputs, including point cloud data(PCD), orthomosaic (digital ortho maps, DOM), digital surface model(DSM), to plant phenotyping inputs. Currently, Pix4D projects are supported and Agisoft or other open source software adaptation is on the way. This package is under heavy construction, thus do not use it in productive codes. However, playing with it is totally welcome now, and it will be great to receive your issues, suggestions and pull requests
 
-> EasyIDP(中间数据处理助手)是一个用来对接植物表型处理与`运动恢复结构`(SfM)三维重建软件的各类输出文件的工具，如点云、`正射影像`(DOM)、`数字高程模型`(DSM)等。目前暂时支持Pix4D，Agisoft和其他开源重建软件的适配尚在计划中。
+> EasyIDP(中间数据处理助手)是一个用来对接植物表型处理与`运动恢复结构`(SfM)三维重建软件的各类输出文件的工具，如点云、`正射影像`(DOM)、`数字高程模型`(DSM)等。目前暂时支持Pix4D，Agisoft和其他开源重建软件的适配尚在计划中。目前这个包还在频繁的重构中，因此不要把它应用在生产环境里，但是很欢迎没事玩玩它，也很容易能收到你们的issue、建议和修改请求。
 
 **Core features | 特性**
 
@@ -69,9 +69,9 @@ Please cite this paper if this project helps you
  journal = {Plant Methods},
  volume = {},
  number = {},
- year = {In perpare},
+ year = {Under review},
  pages = {},
- doi = {},
+ doi = {https://doi.org/10.21203/rs.3.rs-138511/v1},
  };
 ```
 
