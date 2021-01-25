@@ -63,7 +63,7 @@ For the integrity of kernel, several functions were duplicated and has some smal
   ###############################################################
   ```
   
-  * **def** \_\_init\_\_(*self, tif_path, grid_w, grid_h, extend=False*)<a name='--init--'></a>
+  * **def** \_\_init\_\_(*self, tif_path, grid_w, grid_h, extend=False, grid_buffer=0*)<a name='--init--'></a>
     
     ```python
     Parameters
@@ -79,6 +79,14 @@ For the integrity of kernel, several functions were duplicated and has some smal
         #   e.g. grid_w = 1000, grid_h=800, however, the last grid only 400x300
         #       True:  the last grid with display on a 1000x800 image
         #       False: the last grid will save to 400x300 image
+    grid_buffer: int
+        # the extend part length of each grid, default is 0 which is no extend
+        #  _____ __
+        # |     |  |
+        # |     |  |
+        #  -----   |
+        # | buffer |
+        #  --------
     ```
     
   * **def** make_grid(*self*)<a name='make-grid'></a>
@@ -129,7 +137,7 @@ For the integrity of kernel, several functions were duplicated and has some smal
         2 | (0,2) |       |       |       |
     ```
     
-  * **def** id2name(*w_id, h_id*)<a name='id2name'></a>
+  * **def** id2name(*w_id, h_id, format='tif'*)<a name='id2name'></a>
     
     Convert grid id to geotiff output file name
 
@@ -142,6 +150,8 @@ For the integrity of kernel, several functions were duplicated and has some smal
         # the id of width 
     h_id: int
         # the id of height
+    format: str
+        # the image type suffix
     
     Returns
     -------
@@ -149,7 +159,7 @@ For the integrity of kernel, several functions were duplicated and has some smal
         e.g. 'grid_x2_y3.tif'
     ```
     
-  * **def** name2id(*tiffname*)<a name='name2id'></a>
+  * **def** name2id(*tiffname, format='tif'*)<a name='name2id'></a>
     
     Convert geotiff output file name to grid id 
 
@@ -160,6 +170,8 @@ For the integrity of kernel, several functions were duplicated and has some smal
     ----------
     tiffname: str
         e.g.: 'grid_x2_y3.tif'
+    format: str
+        # the image type suffix
     
     Returns
     -------
@@ -298,11 +310,11 @@ For the integrity of kernel, several functions were duplicated and has some smal
         # False: skipeed
     ```
     
-  * **def** save_all_grids(*self, save_folder, extend=False, skip_empty=True*)<a name='save-all-grids'></a>
+  * **def** save_all_grids(*self, save_folder, extend=False, skip_empty=True, format='tif'*)<a name='save-all-grids'></a>
 
-    Save all grid to geotiff file
+    Save all grid to image file (jpg, png, geotiff)
 
-    > 把所有的网格都保存为地图文件
+    > 把所有的网格都保存为图片文件
     
     ```python
     Parameters
@@ -311,6 +323,8 @@ For the integrity of kernel, several functions were duplicated and has some smal
         # the folder path that save those grid geotiff files
     ingore_empty: bool
         # determine whether ignore those image with nodata (or white background)
+    format: str
+        # the image type want to save to disk
     
     Returns
     -------
