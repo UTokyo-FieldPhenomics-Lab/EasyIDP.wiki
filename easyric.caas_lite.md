@@ -159,7 +159,7 @@ For the integrity of kernel, several functions were duplicated and has some smal
         e.g. 'grid_x2_y3.tif'
     ```
     
-  * **def** name2id(*tiffname, format='tif'*)<a name='name2id'></a>
+  * **def** name2id(*grid_name, format='tif'*)<a name='name2id'></a>
     
     Convert geotiff output file name to grid id 
 
@@ -168,7 +168,7 @@ For the integrity of kernel, several functions were duplicated and has some smal
     ```python
     Parameters
     ----------
-    tiffname: str
+    grid_name: str
         e.g.: 'grid_x2_y3.tif'
     format: str
         # the image type suffix
