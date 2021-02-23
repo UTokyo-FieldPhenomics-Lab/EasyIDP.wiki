@@ -40,8 +40,12 @@ This part contains the several self-defined objects, these objects help reaching
     ----------
     project_path: str
         # the path of project folder
-    raw_img_path: str
-        # the path of raw images or pix4d produced undistorted images
+    raw_img_path=None: str
+        # the path of folder to contain raw images 
+        # or 
+        # pix4d produced undistorted images
+        #     once not given, automatically find undistorted images in
+        #     pix4d project '1_initial/undistorted images' folder
     project_name=None: str
         # the project name of files
         None: # it will automatically use folder name as project name
