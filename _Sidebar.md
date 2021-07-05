@@ -17,7 +17,7 @@ Pix4D reference:
 * [[easyric.external]]
 * [[easyric.io]]
 * [[easyric.objects]]
----
+
 Testing Agisoft reference:
 * [[easyidp.core]]
 * [[easyidp.external]]
