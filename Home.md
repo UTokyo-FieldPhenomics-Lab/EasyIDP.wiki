@@ -63,16 +63,19 @@ Please cite this paper if this project helps you
 > 如果您的研究受益于该项目，请引用我们的论文(尚在准备中)
 
 ```bib
-@article{wang_easyidp_2021,
- author = {Haozhou Wang and Wei Guo},
- title = {EasyIDP: A python package for intermediate data processing of 3D based plant phenotyping},
- journal = {Plant Methods},
- volume = {},
- number = {},
- year = {Under review},
- pages = {},
- doi = {https://doi.org/10.21203/rs.3.rs-138511/v1},
- };
+@Article{wang_easyidp_2021,
+AUTHOR = {Wang, Haozhou and Duan, Yulin and Shi, Yun and Kato, Yoichiro and Ninomiya, Seish and Guo, Wei},
+TITLE = {EasyIDP: A Python Package for Intermediate Data Processing in UAV-Based Plant Phenotyping},
+JOURNAL = {Remote Sensing},
+VOLUME = {13},
+YEAR = {2021},
+NUMBER = {13},
+ARTICLE-NUMBER = {2622},
+URL = {https://www.mdpi.com/2072-4292/13/13/2622},
+ISSN = {2072-4292},
+ABSTRACT = {Unmanned aerial vehicle (UAV) and structure from motion (SfM) photogrammetry techniques are widely used for field-based, high-throughput plant phenotyping nowadays, but some of the intermediate processes throughout the workflow remain manual. For example, geographic information system (GIS) software is used to manually assess the 2D/3D field reconstruction quality and cropping region of interests (ROIs) from the whole field. In addition, extracting phenotypic traits from raw UAV images is more competitive than directly from the digital orthomosaic (DOM). Currently, no easy-to-use tools are available to implement previous tasks for commonly used commercial SfM software, such as Pix4D and Agisoft Metashape. Hence, an open source software package called easy intermediate data processor (EasyIDP; MIT license) was developed to decrease the workload in intermediate data processing mentioned above. The functions of the proposed package include 1) an ROI cropping module, assisting in reconstruction quality assessment and cropping ROIs from the whole field, and 2) an ROI reversing module, projecting ROIs to relative raw images. The result showed that both cropping and reversing modules work as expected. Moreover, the effects of ROI height selection and reversed ROI position on raw images to reverse calculation were discussed. This tool shows great potential for decreasing workload in data annotation for machine learning applications.},
+DOI = {10.3390/rs13132622}
+}
 ```
 
 The source code of LaTeX paper (论文的​LaTeX​源代码): https://github.com/HowcanoeWang/EasyIDP.paper 
