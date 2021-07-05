@@ -77,8 +77,6 @@ DOI = {10.3390/rs13132622}
 }
 ```
 
-The source code of LaTeX paper (论文的​LaTeX​源代码): https://github.com/HowcanoeWang/EasyIDP.paper 
-
 # Getting Started | 开始
 
 * [[Environment Setup]] (环境搭建)
@@ -100,10 +98,18 @@ The latest version of `easyidp` is under rebuild, and most of the APIs of `easyr
 
 >   最新版`easyidp`正在进行底层重构，目前大部分的`easyric`接口都会被弃用(但不会被移除)
 
-Previous version (较老的版本):
+Previous version, Pix4D fully supported: 
+> 较老的版本，完全支持Pix4D项目:
 
 - [[easyric.calculate]]
 - [[easyric.caas_lite]]
 - [[easyric.external]]
 - [[easyric.io]]
 - [[easyric.objects]]
+
+Testing version, Agisoft support on the way
+> 测试版本，部分支持Agisoft：
+
+- [[easyidp.core]]
+- [[easyidp.external]]
+- [[easyidp.io]]
