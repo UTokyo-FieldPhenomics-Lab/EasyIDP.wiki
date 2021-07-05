@@ -11,8 +11,14 @@
 
 # Python API | 接口
 
+Pix4D reference:
 * [[easyric.calculate]]
 * [[easyric.caas_lite]]
 * [[easyric.external]]
 * [[easyric.io]]
 * [[easyric.objects]]
+---
+Testing Agisoft reference:
+* [[easyidp.core]]
+* [[easyidp.external]]
+* [[easyidp.io]]
