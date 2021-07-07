@@ -15,7 +15,7 @@ The following environment setup are available for either of them, but Conda virt
 * Pure Python Environment (纯Python环境)
   * [\[1\] Without package management \(不进行包管理\)](#Option-1-Without-package-management-不用包管理)
   * [\[2\] Use `virtualenv` to manage packages \(使用虚拟环境进行包管理\)](#Option-2-Use-virtualenv-to-manage-packages-使用虚拟环境) 
-* [\[3\] Conda Environment](#Option-3-Conda) 
+* [\[3\] Conda Environment](#Option-3-Conda) (Recommended | 推荐)
 
 ---
 
@@ -179,7 +179,7 @@ Script to install required packages
 ```bash
 (EasyIDP) C:\User\xxx> conda install --file "requirements.txt"
 
-# or using pip
+# or using pip (recommended | 推荐)
 (EasyIDP) C:\User\xxx> pip install -r requirements.txt
 ```
 
@@ -188,6 +188,6 @@ For users in China, please search how to using Tsinghua Conda source, or refer t
 >   对于位于中国的用户, 请自行百度如何修改Conda为清华源，或参考这个[链接](https://www.jianshu.com/p/7e663bb0d904)
 
 ```bash
-# for Chinese user
+# for Chinese user | 中国用户
 (EasyIDP) C:\path\to\source\code> pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 ```
