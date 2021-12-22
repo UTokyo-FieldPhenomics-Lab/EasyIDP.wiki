@@ -8,7 +8,7 @@
 
 * [[Data Preparation]] (数据准备)
 * [[Package Usage]] (包使用方法)
-* [[Transparency Geotiff]](透明Geotiff)
+* [[Transparency Geotiff]] (透明Geotiff)
 
 # Python API | 接口
 
