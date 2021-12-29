@@ -4,6 +4,8 @@ In the most cases, the region of interest (ROI) is not perfectly fit the rectang
 
 > 大部分情况下，感兴趣区域(ROI)并不能完美的符合矩形图片的边界，外部的那些部分是我们不需要的，将它排除可以降低后续数据处理的难度
 
+[[static/Transparency-Geotiff/crop_png.png]]
+
 For GeoTiff, there are two methods to mark the transparency part, for equalized RGB type or reflectance type respectively. Please check [Pix4D | Relectance map vs Orthomosaic](https://support.pix4d.com/hc/en-us/articles/202739409-Reflectance-map-vs-orthomosaic) for more details
 
 1. provide an extra mask layer (channel), like PNG image format does. This suits for RGB GeoTiff type (e.g. Orthomosaic DOM). Their values are equalized and stretched into integer ranging from 0 to 255. This method can represent different transparency strength without lossing original pixel values.
@@ -22,7 +24,7 @@ For example, we have 2 different type of Geotiff data, `index_trans.tif` is refl
 > 例如，我们有下面两个不同的Geotiff数据，`index_trans.tif`是反射波谱图而`mosaic_trans.tif`是RGB图
 
 
-![image.png](assets/image-20211229152624-1e1kvao.png)
+[[static/Transparency-Geotiff/ref_rgb.png]]
 
 The data can be loaded by `tifffile` package or `rasterio`(hard to install sometimes, but please check the docs for more detail about GeoTiff masks: [RasterIO docs | Nodata Masks](https://rasterio.readthedocs.io/en/latest/topics/masks.html))
 
